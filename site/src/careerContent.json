@@ -1,33 +1,34 @@
 {
   "cv": {
-    "role": "Computer Science Student | Python, Backend & Applied AI",
+    "role": "Junior software developer | Python, backend, data science & applied AI",
     "location": "Brussels, Belgium",
-    "profile": "I am looking for an internship or junior role in software development. On personal projects, I define requirements, integrate components, use AI coding assistants for implementation and review code, tests and observed results.",
+    "profile": "I build Python services and TypeScript tools to check API changes and trace AI answers to source documents. I use AI coding assistants for implementation and verify the results with tests and manual review.",
     "projects": [
       {
         "name": "Synthévia",
         "url": "https://github.com/LuxuriantTech/software-engineering-portfolio/tree/main/projects/synthevia",
         "meta": "Creator and project lead | Python, FastAPI, React, PostgreSQL, Redis",
-        "detail": "Led a personal market analysis, simulated trading and learning project. Integrated a document-grounded assistant with citations and access checks."
+        "detail": "Created a market analysis and paper trading platform. Integrated a document assistant with citations and access controls."
       },
       {
         "name": "EvidenceDesk",
         "url": "https://github.com/LuxuriantTech/evidencedesk",
         "meta": "Document review prototype | Python, FastAPI",
-        "detail": "Worked on passage retrieval, page-linked citations and per-user access controls. Defined checks for source support and abstention, and documented evaluation limits."
+        "detail": "Compared two versions on 28 synthetic questions. Citation precision rose from 20% to 40% while correct answers stayed at 2 of 18."
       },
       {
         "name": "API Contract Guard",
         "url": "https://github.com/LuxuriantTech/api-contract-guard",
         "meta": "Developer tooling | TypeScript, Node.js, OpenAPI",
-        "detail": "Defined requirements for a CLI and demo comparing five categories of API changes, with JSON and HTML reports. Reviewed tests for unsupported inputs."
+        "detail": "Checked five types of breaking API changes in CLI and browser reports. All 102 automated tests passed."
       }
     ],
     "experience": [
       {
-        "name": "Delhaize, Brussels",
-        "meta": "Student employee | 2020–2022",
-        "detail": "Coordinated daily tasks and helped organise the team when the manager was absent."
+        "name": "Mehaj & Taing",
+        "url": "https://mehajandtaing.me/",
+        "meta": "Co-founder | AI and automation for small businesses",
+        "detail": "Design workflows for small teams, identifying which steps can be automated and where a person should review the result."
       },
       {
         "name": "Volunteer tutor",
@@ -39,7 +40,7 @@
       {
         "name": "OPIT (Open Institute of Technology) | BSc (Hons) Computer Science",
         "meta": "First year, online | September 2026–June 2029 (expected)",
-        "detail": "Provisional results across five courses: 100%, 100%, 97%, 97%, 94% (97.6% unweighted average)."
+        "detail": "Provisional results in five courses (97.44% unweighted average). Programming 100%, Technical English 98.5%, Networks 98.33%, Computer Architectures 97.5%, ICT Fundamentals 92.86%."
       },
       {
         "name": "Institut Technique René Cartigny | CESS",
@@ -48,7 +49,7 @@
       }
     ],
     "languages": "French: primary | Albanian: native | English: EF SET 77/100, C2 overall.",
-    "tools": "Python (foundations), SQL, TypeScript, JavaScript, FastAPI, REST APIs, PostgreSQL, Redis, Git, Docker, pytest and GitHub Actions. Coursework in RAG, vector retrieval, LangChain and LangGraph."
+    "tools": "Python, SQL, TypeScript, FastAPI, React, PostgreSQL, pandas, scikit-learn, RAG, Git, Docker, pytest and GitHub Actions. Local Qwen experiments on a 12 GB RTX 4070 Ti, comparing memory use and response times."
   },
   "letter": {
     "subject": "Open application | Junior software developer",
@@ -62,34 +63,35 @@
     "closing": "Thank you for your time,"
   },
   "cv_fr": {
-    "role": "Étudiant en informatique | Python, backend et IA appliquée",
+    "role": "Développeur junior | Python, backend, science des données et IA appliquée",
     "location": "Bruxelles, Belgique",
-    "profile": "Je recherche un stage ou un premier poste en développement logiciel. Sur mes projets personnels, je définis les besoins, j’intègre les composants, j’utilise des assistants IA pour l’implémentation et je vérifie le code, les tests et les résultats.",
+    "profile": "Je développe des services Python et des outils TypeScript pour repérer les changements d’API et vérifier les sources des réponses d’une IA. J’utilise des assistants IA pour coder, puis je relis le code et teste les résultats.",
     "projects": [
       {
         "name": "Synthévia",
         "url": "https://github.com/LuxuriantTech/software-engineering-portfolio/tree/main/projects/synthevia",
         "meta": "Créateur et responsable du projet | Python, FastAPI, React, PostgreSQL, Redis",
-        "detail": "Pilotage d’un projet personnel d’analyse des marchés, de simulation de trading et d’apprentissage. Intégration d’un assistant qui cite ses sources et contrôle les accès."
+        "detail": "Création d’une plateforme d’analyse de marché et de simulation boursière avec un assistant documentaire qui cite ses sources et vérifie les droits d’accès."
       },
       {
         "name": "EvidenceDesk",
         "url": "https://github.com/LuxuriantTech/evidencedesk",
         "meta": "Prototype de revue documentaire | Python, FastAPI",
-        "detail": "Travail sur la recherche de passages, les citations par page et les accès par utilisateur. Définition des contrôles de réponse et d’abstention, avec documentation des limites de l’évaluation."
+        "detail": "Comparaison de deux versions sur 28 questions fictives. La précision des citations passe de 20 à 40 %. Le nombre de bonnes réponses reste à 2 sur 18."
       },
       {
         "name": "API Contract Guard",
         "url": "https://github.com/LuxuriantTech/api-contract-guard",
         "meta": "Outil de développement | TypeScript, Node.js, OpenAPI",
-        "detail": "Définition des besoins d’une CLI et d’une démo qui comparent cinq catégories de changements d’API et produisent des rapports JSON et HTML. Revue des tests sur les entrées non prises en charge."
+        "detail": "Vérification de cinq types de changements incompatibles dans une API. Les 102 tests automatisés ont réussi."
       }
     ],
     "experience": [
       {
-        "name": "Delhaize, Bruxelles",
-        "meta": "Employé étudiant | 2020–2022",
-        "detail": "Coordination des tâches quotidiennes et aide à l’organisation de l’équipe en l’absence du responsable."
+        "name": "Mehaj & Taing",
+        "url": "https://mehajandtaing.me/",
+        "meta": "Cofondateur | IA et automatisation pour les TPE et PME",
+        "detail": "Conception de processus pour petites équipes, en distinguant les étapes automatisables de celles qui demandent un contrôle humain."
       },
       {
         "name": "Tutorat bénévole",
@@ -101,7 +103,7 @@
       {
         "name": "OPIT (Open Institute of Technology) | BSc (Hons) Computer Science",
         "meta": "Première année, en ligne | septembre 2026–juin 2029 (prévu)",
-        "detail": "Résultats provisoires dans cinq cours : 100 %, 100 %, 97 %, 97 %, 94 % (moyenne non pondérée de 97,6 %)."
+        "detail": "Notes provisoires dans cinq cours (moyenne simple de 97,44 %). Programmation 100 %, anglais technique 98,5 %, réseaux 98,33 %, architecture 97,5 %, fondamentaux des TIC 92,86 %."
       },
       {
         "name": "Institut Technique René Cartigny | CESS",
@@ -110,7 +112,7 @@
       }
     ],
     "languages": "Français : langue principale | Albanais : langue maternelle | Anglais : EF SET 77/100, C2 global.",
-    "tools": "Python (bases), SQL, TypeScript, JavaScript, FastAPI, API REST, PostgreSQL, Redis, Git, Docker, pytest et GitHub Actions. Formations sur le RAG, la recherche vectorielle, LangChain et LangGraph."
+    "tools": "Python, SQL, TypeScript, FastAPI, React, PostgreSQL, pandas, scikit-learn, RAG, Git, Docker, pytest et GitHub Actions. Tests de Qwen en local sur une RTX 4070 Ti de 12 Go pour mesurer la mémoire utilisée et le temps de réponse."
   },
   "certificates": [
     {
@@ -245,7 +247,7 @@
     "ibm-machine-learning",
     "ibm-rag-agentic-ai",
     "ibm-data-science",
-    "hbr-generative-ai",
-    "hbr-business-savvy"
+    "ibm-data-analyst",
+    "google-ai"
   ]
 }

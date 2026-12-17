@@ -420,7 +420,7 @@ function CvDocument({ language = "en" }) {
         certificates: "Certificats",
         tools: "Compétences techniques",
         languages: "Langues et disponibilité",
-        availability: "Disponible immédiatement.",
+        availability: "Disponible immédiatement en télétravail depuis la Belgique.",
       }
     : {
         edition: "Public CV · 2026",
@@ -431,7 +431,7 @@ function CvDocument({ language = "en" }) {
         certificates: "Certificates",
         tools: "Technical skills",
         languages: "Languages and availability",
-        availability: "Available immediately.",
+        availability: "Available immediately for remote work from Belgium.",
       };
   return (
     <article className="document-page document-page--cv" id="document-panel" role="tabpanel" lang={language} aria-labelledby={language === "fr" ? "document-tab-cv-fr" : "document-tab-cv"}>
@@ -924,7 +924,7 @@ function Research() {
     <section className="research" id="research" tabIndex={-1} aria-labelledby="study-title">
       <div className="study-layout page-grid">
         <div className="study-copy">
-          <p className="section-label">Independent study · EvidenceDesk E4</p>
+          <p className="section-label">Project evaluation · EvidenceDesk E4</p>
           <h2 id="study-title">Can citation precision double without a single new correct answer?</h2>
           <p>I compared two versions of my document assistant on the same 28 synthetic questions. The documents, model settings and scoring rules stayed fixed.</p>
           <p>Both versions missed the quality targets. This small development set tells me what to check next before trying the system on real documents.</p>

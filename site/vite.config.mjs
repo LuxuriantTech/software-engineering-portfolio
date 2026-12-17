@@ -8,9 +8,10 @@ export default defineConfig({
   optimizeDeps: {
     include: ["react", "react-dom/client"],
   },
+  preview: { host: "127.0.0.1", cors: false },
   server: {
     host: "127.0.0.1",
-    allowedHosts: ["terminal.local"],
+    cors: false,
     warmup: {
       clientFiles: ["./src/main.jsx"],
     },

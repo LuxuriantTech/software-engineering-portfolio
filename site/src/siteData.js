@@ -9,6 +9,7 @@ export const CONTACT = {
 
 export const NAV_ITEMS = [
   { label: "Work", href: "#work" },
+  { label: "Research", href: "#research" },
   { label: "Method", href: "#method" },
   { label: "Skills", href: "#skills" },
   { label: "Certificates", href: "#certificates" },
@@ -19,6 +20,7 @@ export const NAV_ITEMS = [
 export const PROJECTS = [
   {
     id: "evidencedesk",
+    topic: "Applied AI",
     number: "04",
     name: "EvidenceDesk",
     category: "Document review",
@@ -83,12 +85,13 @@ export const PROJECTS = [
   },
   {
     id: "synthevia",
+    topic: "Software",
     number: "05",
     name: "Synthévia",
     category: "Full-stack product",
     status: "Public demo",
     featured: false,
-    summary: "Inspect a public React view backed by local FastAPI and an in-memory SQLite synthetic record. The private PostgreSQL product is a separate system.",
+    summary: "Explore a simulated investment portfolio. The public code shows how React retrieves a fictional account record from FastAPI and SQLite.",
     intention: "Make the product understandable through complete journeys rather than isolated screens.",
     example: "Explore a market overview, open the learning area and see how the product presents its different states.",
     decision: "Give visitors a separate demo with fictional data so they can explore the product without access to private accounts.",
@@ -105,6 +108,7 @@ export const PROJECTS = [
   },
   {
     id: "gargantua",
+    topic: "Software",
     number: "06",
     name: "Gargantua / GLXBot",
     category: "Community operations",
@@ -117,6 +121,7 @@ export const PROJECTS = [
   },
   {
     id: "strategy-lab",
+    topic: "Data science",
     number: "09",
     name: "Synthevia Strategy Lab",
     category: "Research tooling",
@@ -129,6 +134,7 @@ export const PROJECTS = [
   },
   {
     id: "mytradingbot",
+    topic: "Software",
     number: "10",
     name: "MyTradingBot",
     category: "Risk automation",
@@ -155,7 +161,7 @@ export const PROJECTS = [
     intention: "Make risky tool calls understandable through a deterministic comparison of a baseline and a candidate trace.",
     contribution: "I framed the rule questions and review cases, then inspected the AI-assisted implementation, tests and public explanation.",
     works: "The browser computes rule verdicts from editable rules and traces. The separate local Python evaluator also compares traces without executing tools.",
-    proof: "The public source snapshot includes evaluator code, synthetic examples and selected runtime tests with a local quick start.",
+    proof: "298 tests passed in the separate Python evaluator suite on 17 December 2026. The browser demo checks seven rules on synthetic traces.",
     limit: "Seven rule types are supported. Browser inputs have explicit size and integer limits; unsupported shapes are refused. These checks do not establish production safety.",
     stack: "Python · Deterministic rules · pytest",
     scope: "Public Python source · Computed browser replay",
@@ -183,7 +189,7 @@ export const PROJECTS = [
     intention: "Help a reviewer inspect how changes to fields affect a pair's descriptive similarity score.",
     contribution: "I scoped the review questions and expected explanations, then checked the AI-assisted implementation and tests.",
     works: "The browser calculates a score from two editable fictional records in JavaScript. The separate Python matcher uses candidate context and other rules before returning MATCH, REVIEW or NO_MATCH.",
-    proof: "Inspect the bounded browser calculation on this page, and follow the separate Python matcher, synthetic catalogues, selected tests and local quick start in the public source snapshot.",
+    proof: "203 tests passed in the Python matcher suite on 17 December 2026. The browser demo shows how each field affects the pair score.",
     limit: "The browser compares one pair and does not invoke the Python matcher, rank alternatives, or establish business accuracy.",
     stack: "JavaScript browser demo · Python matcher · pytest",
     scope: "Editable browser pair calculator · Separate Python source snapshot",
@@ -197,6 +203,7 @@ export const PROJECTS = [
   },
   {
     id: "postgres-migration-rehearsal",
+    topic: "Software",
     number: "07",
     name: "PostgreSQL Migration Rehearsal",
     category: "Migration safety",
@@ -210,6 +217,7 @@ export const PROJECTS = [
   },
   {
   id: "skill-studio",
+  topic: "Applied AI",
   number: "08",
   name: "Skill Studio",
   category: "Local developer tooling",
@@ -247,6 +255,47 @@ export const PROJECTS = [
     label: "Open the prepared Skill Studio demo",
   },
 },
+  {
+    id: "spacex-data-science-capstone",
+    number: "11",
+    name: "SpaceX landing analysis",
+    topic: "Data science",
+    category: "Machine learning",
+    status: "IBM capstone",
+    featured: false,
+    summary: "I compared four classifiers on historical Falcon 9 landings. Each classified 15 of 18 test examples correctly on the course split.",
+    scope: "Small retrospective sample. The Wikipedia collection step needs an updated source.",
+    stack: "Python · SQL · pandas · scikit-learn",
+    url: "https://github.com/LuxuriantTech/spacex-data-science-capstone",
+  },
+  {
+    id: "retail-data-platform",
+    number: "12",
+    name: "Retail Data Platform",
+    topic: "Data science",
+    category: "Retail analytics",
+    status: "Public demo",
+    featured: false,
+    summary: "Follow a sample CSV from row validation to a dashboard of sales, gross margin and low-stock alerts. Inspect which rows failed and why.",
+    scope: "Sample retail data · 28 Python and 5 Node tests passed in December 2026",
+    stack: "Python · PostgreSQL · SQL · Node.js",
+    url: "https://github.com/LuxuriantTech/retail-data-platform",
+    demoUrl: "https://luxuriant-retail.vercel.app/",
+  },
+  {
+    id: "procurement-ai-copilot",
+    number: "13",
+    name: "Procurement AI Copilot",
+    topic: "Applied AI",
+    category: "Supplier comparison",
+    status: "Public demo",
+    featured: false,
+    summary: "Compare supplier quotes by unit price and spot product variants that make the cheapest offer a poor match for the request.",
+    scope: "Fictional quotes · 56 Python and 6 Node tests passed in December 2026",
+    stack: "Python · Node.js · Data validation",
+    url: "https://github.com/LuxuriantTech/procurement-ai-copilot",
+    demoUrl: "https://luxuriant-achats.vercel.app/",
+  },
 ];
 
 export const WORKFLOW_STEPS = [
@@ -282,12 +331,12 @@ export const CAPABILITY_GROUPS = [
     items: ["FastAPI", "React", "REST APIs", "PostgreSQL", "OpenAPI", "pgvector"],
   },
   {
-    title: "Quality",
-    items: ["pytest", "Vitest", "Playwright", "Ruff", "mypy", "GitHub Actions"],
+    title: "Testing & delivery",
+    items: ["pytest", "Vitest", "Playwright", "Git", "Docker", "GitHub Actions"],
   },
   {
-    title: "Delivery",
-    items: ["Git", "Docker", "Linux", "Debugging", "Documentation", "Technical review"],
+    title: "AI & data science",
+    items: ["pandas", "scikit-learn", "RAG", "LLM evaluation", "Local inference", "Quantisation"],
   },
 ];
 

@@ -285,7 +285,7 @@ def build_cv(language="en") -> Path:
         url = escape(certificate["url"], quote=True)
         issuer = " · Harvard Business Review / Coursera" if certificate["issuer"] == "Harvard Business Review" else ""
         story.append(p(f'<link href="{url}">{title}</link>{issuer}', "small"))
-    availability = "Disponible immédiatement." if is_french else "Available immediately."
+    availability = "Disponible immédiatement en télétravail depuis la Belgique." if is_french else "Available immediately for remote work from Belgium."
     story.extend([p(languages, "section"), p(escape(f'{cv["languages"]} {availability}'), "small")])
     path = OUTPUT_DIR / f"Ardian_Mehaj_Public_CV_{language.upper()}.pdf"
     document(path, "Ardian Mehaj - CV " + language.upper(), "Public portfolio CV", story)

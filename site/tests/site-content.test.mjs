@@ -329,8 +329,15 @@ test("publishes three local, public-safe career documents", async () => {
   assert.match(JSON.stringify(CV_CONTENT.education[0]), /OPIT/);
   assert.match(CV_CONTENT.education[0].meta, /September 2026–June 2029 \(expected\)/);
   assert.match(CV_FR_CONTENT.education[0].meta, /septembre 2026–juin 2029 \(prévu\)/);
-  assert.match(CV_CONTENT.education[0].detail, /Provisional.*97\.6% unweighted average/);
-  assert.match(CV_FR_CONTENT.education[0].detail, /provisoires.*97,6 %/);
+  for (const cv of [CV_CONTENT, CV_FR_CONTENT]) {
+    const scores = Array.from(cv.education[0].detail.matchAll(/([0-9]+(?:[.,][0-9]+)?) ?%/g), m => Number(m[1].replace(",", ".")));
+    const [mean, ...grades] = scores;
+    assert.deepEqual(grades, [100, 98.5, 98.33, 97.5, 92.86]);
+    assert.equal(mean, Number((grades.reduce((sum, n) => sum + n, 0) / grades.length).toFixed(2)));
+    assert.equal(cv.experience[0].name, "Mehaj & Taing");
+  }
+  assert.match(CV_CONTENT.education[0].detail, /Provisional.*97\.44% unweighted average/);
+  assert.match(CV_FR_CONTENT.education[0].detail, /provisoires.*97,44 %/);
   assert.doesNotMatch(JSON.stringify({ CV_CONTENT, CV_FR_CONTENT, LETTER_CONTENT }), /classes start|starting on 21 September|début des cours le 21 septembre/i);
   assert.match(JSON.stringify(CV_CONTENT.education), /CESS/);
   assert.match(JSON.stringify(CV_FR_CONTENT.education), /CESS/);

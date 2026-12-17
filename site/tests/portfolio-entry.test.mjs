@@ -22,7 +22,7 @@ new Function("require", "module", "exports", compiled.outputFiles[0].text)(
 const html = renderToStaticMarkup(React.createElement(compiledModule.exports.App));
 
 test("initial page exposes content and actions without an intro gate", () => {
-  assert.match(html, /Working software\./);
+  assert.match(html, /Ardian Mehaj<br\/><span>Backend, AI &amp; data/);
   assert.match(html, /View my CV/);
   assert.match(html, /mailto:mehajardian@gmail.com/);
   assert.doesNotMatch(html, /\binert(?:=|\s|>)/);

@@ -355,3 +355,42 @@
   .document-viewer[data-family="certificate"] .document-page--certificate { padding: 18px 12px 22px; }
   .certificate-preview-image { max-height: 62dvh; }
 }
+
+.intro h1 { max-width: none; }
+.intro h1 span { color: var(--focus); font-size: .75em; letter-spacing: -.05em; }
+.github-action, .work-jump, .study-links a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: .9rem; font-weight: 600; text-underline-offset: 4px;
+}
+.github-action { padding-inline: 8px; }
+.work-jump, .study-links a, .availability .availability-certificates { color: var(--focus); }
+.topic-filter, .study-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-filter button {
+  min-height: 44px; padding: 9px 13px; border: 1px solid var(--soft-line);
+  background: transparent; color: var(--ink); font: inherit; font-size: .86rem; cursor: pointer;
+}
+.topic-filter button:hover { border-color: var(--focus); }
+.topic-filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.index-heading .topic-filter { margin: 24px 12px 0 0; max-width: 290px; }
+.project-count { color: var(--muted); font-size: .85rem; margin-top: 16px; }
+.research { background: var(--paper); border-block: 1px solid var(--soft-line); }
+.study-layout { display: grid; grid-template-columns: 1fr 1.08fr; gap: 6vw; padding-block: clamp(42px,6vw,92px); }
+.study-copy h2 { font-size: clamp(2rem,3.55vw,3.9rem); line-height: 1.01; letter-spacing: -.047em; margin: 24px 0; text-wrap: balance; }
+.study-copy p:not(.section-label), .study-note { font-size: 1rem; line-height: 1.58; color: var(--muted); margin-block: 14px; }
+.study-links { column-gap: 20px; }
+.study-figure { align-self: center; border-top: 2px solid var(--ink); padding-top: 22px; }
+.study-row { margin-block: 26px; }
+.study-row p { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; }
+.study-row b { font-size: 1.9rem; letter-spacing: -.04em; }
+.study-row small { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; }
+.study-note { padding-top: 16px; border-top: 1px solid var(--soft-line); min-height: 6em; }
+@media (max-width: 940px) {
+  .study-layout { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .index-heading .topic-filter { max-width: none; }
+}
+@media (max-width: 600px) {
+  .intro h1 { font-size: clamp(2.35rem,12vw,4.4rem); }
+  .intro-kicker { font-size: .6rem; }
+  .github-action { padding: 0; }
+  .topic-filter button { font-size: .8rem; padding-inline: 10px; }
+}

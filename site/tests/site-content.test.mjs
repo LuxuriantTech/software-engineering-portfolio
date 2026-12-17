@@ -19,15 +19,15 @@ import {
   projectFromHash,
 } from "../src/siteData.js";
 
-test("publishes ten bounded project stories", () => {
-  assert.equal(PROJECTS.length, 10);
-  assert.equal(new Set(PROJECTS.map(({ id }) => id)).size, 10);
-  assert.equal(new Set(PROJECTS.map(({ number }) => number)).size, 10);
+test("publishes thirteen bounded project stories", () => {
+  assert.equal(PROJECTS.length, 13);
+  assert.equal(new Set(PROJECTS.map(({ id }) => id)).size, 13);
+  assert.equal(new Set(PROJECTS.map(({ number }) => number)).size, 13);
   assert.equal(PROJECTS.filter(({ featured }) => featured).length, 3);
   assert.deepEqual(PROJECTS.filter(({ featured }) => featured).sort((a, b) => a.number.localeCompare(b.number)).map(({ id }) => id), ["api-contract-guard", "toolcall-replay", "entity-resolution-workbench"]);
 
   for (const project of PROJECTS) {
-    assert.match(project.number, /^(0[1-9]|10)$/);
+    assert.match(project.number, /^(0[1-9]|1[0-3])$/);
     assert.ok(project.summary.length > 70);
     assert.ok(project.stack.length > 15);
     assert.ok(project.scope.length > 15);
@@ -136,7 +136,8 @@ test("distinguishes prepared walkthroughs from the live API demo without promoti
   assert.doesNotMatch(index, /<video|portfolio-reel\.mp4/);
   assert.match(css, /\.reel\s+video/);
   for (const asset of ["portfolio-reel.mp4", "portfolio-reel-poster.png", "portfolio-reel-source.zip", "portfolio-reel-transcript.md"]) {
-    const file = await stat(new URL(`../public/projects/assets/${asset}`, import.meta.url));
+    await assert.rejects(stat(new URL(`../public/projects/assets/${asset}`, import.meta.url)), { code: "ENOENT" });
+    const file = await stat(new URL(`../archive/reel/${asset}`, import.meta.url));
     assert.ok(file.size > 1_000, `${asset} should be preserved with the walkthrough`);
   }
 });
@@ -150,7 +151,7 @@ test("describes AI-assisted work without pretending manual authorship", async ()
     "Verify",
     "Explain",
   ]);
-  assert.match(appSource, /Working software\.<br \/>Visible proof\./);
+  assert.match(appSource, /Ardian Mehaj<br \/><span>Backend, AI &amp; data/);
   assert.match(appSource, /I use coding assistants for implementation/i);
   assert.match(appSource, /continuing to develop independent programming skills/i);
   assert.match(appSource, /inspect what changed, run the result/i);
@@ -181,13 +182,14 @@ test("avoids unconfirmed education and inflated claims", async () => {
 test("keeps navigation and capability copy concise", () => {
   assert.deepEqual(NAV_ITEMS.map(({ label }) => label), [
     "Work",
+    "Research",
     "Method",
     "Skills",
     "Certificates",
     "Documents",
     "About",
   ]);
-  assert.equal(new Set(NAV_ITEMS.map(({ href }) => href)).size, 6);
+  assert.equal(new Set(NAV_ITEMS.map(({ href }) => href)).size, 7);
 });
 
 test("keeps recruiter-ready contact and skill information", () => {

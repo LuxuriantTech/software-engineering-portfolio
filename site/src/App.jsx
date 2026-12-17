@@ -1,3 +1,4 @@
+import { comparisons } from "./study.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRightIcon,
@@ -226,23 +227,26 @@ function Intro({ onOpenDocument }) {
     <section className="intro" aria-labelledby="intro-title">
       <HeroMotion />
       <div className="intro-grid page-grid">
-        <p className="intro-kicker"><span>Ardian Mehaj</span><span>Brussels, Belgium</span></p>
+        <p className="intro-kicker"><span>Computer Science · OPIT</span><span>Brussels, Belgium</span></p>
         <div className="intro-title">
           <p>Junior software developer · Python &amp; TypeScript</p>
-          <h1 id="intro-title">Working software.<br />Visible proof.</h1>
-          <p className="intro-description">I build developer tools for API changes, workflow checks and data quality. Try a demo or explore the code.</p>
+          <h1 id="intro-title">Ardian Mehaj<br /><span>Backend, AI &amp; data</span></h1>
+          <p className="intro-description">I build tools to catch breaking API changes, check AI answers against their sources and find errors in retail data.</p>
           <div className="intro-actions">
-            <a className="primary-action" href="#work">Explore three projects <ArrowRightIcon size={18} aria-hidden="true" /></a>
+            <a className="primary-action" href="#work">Explore projects <ArrowRightIcon size={18} aria-hidden="true" /></a>
             <button className="secondary-action" type="button" onClick={(event) => onOpenDocument("cv", event.currentTarget)}>
               <FileIcon size={18} aria-hidden="true" /> View my CV
             </button>
+            <a className="github-action" href={CONTACT.github} target="_blank" rel="noopener noreferrer">
+              <MarkGithubIcon size={18} aria-hidden="true" /> GitHub
+            </a>
           </div>
         </div>
         <aside className="availability" aria-label="Role and availability">
-          <p className="availability-status"><span aria-hidden="true" />Available for junior roles</p>
-          <p>Developer tools · Backend · Data quality</p>
-          <a className="availability-certificates" href="#certificates">IBM AI Engineering · Machine Learning</a>
-          <p>Seeking full-time work · Hours to discuss<br />OPIT online BSc · Began September 2026</p>
+          <p className="availability-status"><span aria-hidden="true" />Open to roles &amp; internships</p>
+          <p>Remote from Belgium</p>
+          <a className="availability-certificates" href="#certificates">5 IBM professional certificates</a>
+          <p>BSc (Hons) Computer Science<br />OPIT · First year</p>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </aside>
       </div>
@@ -863,13 +867,17 @@ function ProjectCase({ project }) {
   );
 }
 
+const projectTopics = ["All", ...new Set(additionalProjects.map(project => project.topic))];
+
 function Work() {
+  const [topic, setTopic] = useState("All");
+  const visibleProjects = additionalProjects.filter(project => topic === "All" || project.topic === topic);
   return (
     <section className="work-section" id="work" tabIndex={-1} aria-labelledby="work-title">
       <div className="section-heading page-grid">
         <p className="section-label">Selected work</p>
-        <h2 id="work-title">Three projects. Three ways to verify.</h2>
-        <p>Compare API contracts, evaluate a workflow trace or calculate similarities between two records.</p>
+        <h2 id="work-title">Interactive projects</h2>
+        <p>Change the sample data and see how each tool responds. <a className="work-jump" href="#project-index">Browse {additionalProjects.length} more projects <ArrowRightIcon size={16} aria-hidden="true" /></a></p>
       </div>
       <nav className="selected-project-nav page-grid" aria-label="Selected projects">
         {featuredProjects.map(project => <a key={project.id} href={project.demoUrl}><span>{project.number}</span>{project.name}<ArrowRightIcon size={18} aria-hidden="true" /></a>)}
@@ -882,10 +890,20 @@ function Work() {
           {browserProjects.map(project => <a key={project.id} href={project.demoUrl || project.url}><span>{project.name}</span><ArrowRightIcon size={18} aria-hidden="true" /></a>)}
         </div>
       </nav>
-      <div className="project-index page-grid" aria-labelledby="project-index-title">
-        <div className="index-heading"><p className="section-label">Further work</p><h3 id="project-index-title">Seven more projects, with their limits.</h3></div>
-        <div className="index-list">
-          {additionalProjects.map((project) => (
+      <div id="project-index" tabIndex={-1} className="project-index page-grid" aria-labelledby="project-index-title">
+        <div className="index-heading">
+          <p className="section-label">Further work</p>
+          <h3 id="project-index-title">Project library</h3>
+          <div className="topic-filter" role="group" aria-label="Filter projects by topic">
+            {projectTopics.map(label => (
+              <button key={label} type="button" aria-pressed={topic === label}
+                aria-controls="project-results" onClick={() => setTopic(label)}>{label}</button>
+            ))}
+          </div>
+          <p className="project-count" role="status">{visibleProjects.length} projects</p>
+        </div>
+        <div className="index-list" id="project-results">
+          {visibleProjects.map((project) => (
             <article className="index-entry" key={project.id} id={project.id}>
               <span className="index-number">{project.number}</span>
               <span className="index-name"><a href={project.demoUrl || project.url} target={(project.demoUrl || project.url).startsWith("http") ? "_blank" : undefined} rel={(project.demoUrl || project.url).startsWith("http") ? "noopener noreferrer" : undefined}>{project.name} <ArrowRightIcon size={16} aria-hidden="true" /></a><small>{project.category}</small><ProjectStatus status={project.status} /></span>
@@ -893,6 +911,47 @@ function Work() {
               <span className="index-actions"><a href={project.demoUrl || project.url} target={(project.demoUrl || project.url).startsWith("http") ? "_blank" : undefined} rel={(project.demoUrl || project.url).startsWith("http") ? "noopener noreferrer" : undefined}>{project.demoUrl ? "Open demo" : "Read case"}</a>{project.demoUrl && project.url !== project.demoUrl && project.url.startsWith("https://github.com/") ? <a href={project.url} target="_blank" rel="noopener noreferrer">View source</a> : null}</span>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Research() {
+  const [selected, setSelected] = useState(0);
+  const metric = comparisons[selected];
+  return (
+    <section className="research" id="research" tabIndex={-1} aria-labelledby="study-title">
+      <div className="study-layout page-grid">
+        <div className="study-copy">
+          <p className="section-label">Independent study · EvidenceDesk E4</p>
+          <h2 id="study-title">Can citation precision double without a single new correct answer?</h2>
+          <p>I compared two versions of my document assistant on the same 28 synthetic questions. The documents, model settings and scoring rules stayed fixed.</p>
+          <p>Both versions missed the quality targets. This small development set tells me what to check next before trying the system on real documents.</p>
+          <div className="study-links">
+            <a href="/projects/evidencedesk/#follow-up-evaluation">Inspect all 28 cases</a>
+            <a href="https://github.com/LuxuriantTech/evidencedesk/tree/6a42e9f70453c6c0f64e528d2625210eaa90c021/docs/evaluations/answer-quality-20261023/e4" target="_blank" rel="noopener noreferrer">Protocol &amp; results</a>
+            <a href="/projects/evidencedesk/evaluation-followup.json" download>Data (JSON)</a>
+          </div>
+        </div>
+        <div className="study-figure">
+          <div className="topic-filter" role="group" aria-label="Compare evaluation metrics">
+            {comparisons.map(({ label }, i) => <button key={label} type="button" aria-pressed={i === selected}
+              onClick={() => setSelected(i)}>{label}</button>)}
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            {metric.counts.map(([correct, total], i) => (
+              <div className="study-row" key={i}>
+                <p><strong>{i ? "Candidate" : "Baseline"}</strong><b>{Math.round(correct / total * 100)}%</b></p>
+                <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="100" height="16" fill="#e6e2d9" />
+                  <rect width={correct / total * 100} height="16" fill={i ? "#1748dd" : "#151512"} />
+                </svg>
+                <small>{correct} of {total} {metric.unit}</small>
+              </div>
+            ))}
+            <p className="study-note">{metric.explanation}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -996,22 +1055,20 @@ function About() {
       <div className="about-layout page-grid">
         <p className="section-label">About</p>
         <div>
-          <h2 id="about-title">An unconventional route into software.</h2>
+          <h2 id="about-title">Computer science at OPIT.</h2>
           <p className="about-lead">
-            I learn fastest by building something real, understanding why it works and fixing what
-            does not.
+            How much can I run on a 12 GB graphics card? That question got me testing Qwen locally, comparing quantisation, memory use and response times on my RTX 4070 Ti.
           </p>
         </div>
         <div className="about-copy">
           <p>
-            Earlier work in retail, automotive placements and volunteer tutoring taught me to
-            communicate clearly, follow technical procedures and stay patient when a problem is
-            unfamiliar.
+            My online BSc (Hons) Computer Science at OPIT began in September 2026. My first-year courses cover programming, computer architecture and networks.
           </p>
           <p>
-            My online BSc (Hons) Computer Science at OPIT began in September 2026. I’m in my first year and looking for internships and junior roles. I speak
-            French and Albanian, with English certified at EF SET C2 overall (77/100, 18 September 2026). I&apos;m based in Brussels
-            and looking for remote work from Belgium or an employer-funded move. I plan to combine my studies with full-time work and can discuss the exact working hours with the team.
+            I co-founded <a href="https://mehajandtaing.me/" target="_blank" rel="noopener noreferrer">Mehaj &amp; Taing</a> to help small businesses automate everyday tasks. My own projects focus on how people can check an AI answer or trace a decision back to its data.
+          </p>
+          <p>
+            I live in Brussels and speak French, Albanian and English. My English score is EF SET C2 overall (77/100, 18 September 2026).
           </p>
         </div>
       </div>
@@ -1024,10 +1081,9 @@ function Contact() {
     <section className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="contact-layout page-grid">
         <p className="section-label">Next step</p>
-        <h2 id="contact-title">Have a junior role with real problems to solve?</h2>
+        <h2 id="contact-title">Let’s work together.</h2>
         <p>
-          I&apos;m looking for a junior software development role building tools and web applications, with
-          guidance and code review. Remote from Belgium or with employer-funded relocation.
+          I’m looking for a fully remote internship or junior role in backend development, applied AI or data science from Belgium. I’d love to hear what your team is building.
         </p>
         <a className="contact-email" href={`mailto:${CONTACT.email}`}>
           <MailIcon size={22} aria-hidden="true" />
@@ -1074,6 +1130,7 @@ function PortfolioExperience() {
         <main id="main-content" tabIndex="-1">
           <Intro onOpenDocument={openDocument} />
           <Work />
+          <Research />
           <Method />
           <Skills />
           <Certificates onOpenDocument={openDocument} />

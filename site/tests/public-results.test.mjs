@@ -70,3 +70,33 @@ test("Vite resolves both study directories and keeps shared case parameters", as
     assert.equal(asset.url, directory + "app.js");
   }
 });
+
+test("Directory links keep their selected case and resolve scripts relative to the demo", async () => {
+  const hosting = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.equal(hosting.trailingSlash, true);
+  const { default: config } = await import("../vite.config.mjs");
+  const indexes = config.plugins.find(plugin => plugin.name === "project-demo-indexes");
+  for (const configure of [indexes.configureServer, indexes.configurePreviewServer]) {
+    let middleware;
+    configure({ middlewares: { use(handler) { middleware = handler; } } });
+    for (const path of ["/projects", "/projects/evidencedesk", "/projects/skill-studio", "/results/evidencedesk", "/results/navigation"]) {
+      for (const query of ["", "?case=15", "?group=withheld&case=e4-a14", "?map=14&route=03&robot=explore&label=a%2Fb?c"]) {
+        const response = {
+          writeHead(status, headers) { this.status = status; this.headers = headers; },
+          end() { this.ended = true; },
+        };
+        middleware({ url: path + query }, response, () => assert.fail("Missing directory redirect"));
+        assert.equal(response.status, 308);
+        assert.equal(response.headers.Location, path + "/" + query);
+        assert.equal(response.ended, true);
+      }
+    }
+    for (const url of ["/", "/results/navigation/engine.js", "/results/unknown", "//other.test", "/projects/skill-studio/guide.html"]) {
+      const request = { url };
+      let calls = 0;
+      middleware(request, {}, () => { calls++; });
+      assert.equal(calls, 1);
+      assert.equal(request.url, url);
+    }
+  }
+});

@@ -10,6 +10,18 @@ const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 const isCount = (value) => Number.isInteger(value) && value >= 0;
 const percent = (value) => `${(value * 100).toFixed(value * 100 % 1 ? 1 : 0)}%`;
 
+// E4 is frozen. A truncated file must not be shown alongside its full-study score.
+function matchesE4(data) {
+  const groups = new Map([['answerable', 18], ['unanswerable', 5], ['ambiguous', 5]]);
+  const statuses = new Set(['answered', 'abstained', 'ambiguous', 'partially_supported']);
+  for (const item of data.cases) {
+    if (!groups.get(item.kind) || !statuses.has(item.baseline.status) || !statuses.has(item.candidate.status)) return false;
+    groups.set(item.kind, groups.get(item.kind) - 1);
+  }
+  return [...groups.values()].every(count => count === 0) &&
+    [data.metrics.baseline, data.metrics.candidate].every(m => m.answerable_total === 18 && m.abstention_total === 10);
+}
+
 export function validateEvaluation(data) {
   if (!isRecord(data) || !isRecord(data.evaluation) || !isRecord(data.metrics) || !Array.isArray(data.cases)) return false;
   const e = data.evaluation;
@@ -22,13 +34,15 @@ export function validateEvaluation(data) {
     if (!isCount(m.abstention_correct) || !isCount(m.abstention_total) || m.abstention_total < 1 || m.abstention_correct > m.abstention_total) return false;
     if (![m.citation_precision, m.citation_recall].every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1)) return false;
   }
-  return data.cases.every((item) => {
+  if (new Set(data.cases.map(item => item?.id)).size !== data.cases.length) return false;
+  const validCases = data.cases.every((item) => {
     if (!isRecord(item) || ![item.id, item.question, item.kind].every(isText)) return false;
     return ['baseline', 'candidate'].every((side) => {
       const result = item[side];
       return isRecord(result) && isText(result.status) && typeof result.answer === 'string' && Array.isArray(result.citations) && result.citations.every((citation) => isRecord(citation) && isText(citation.document_name) && isCount(citation.page) && typeof citation.excerpt === 'string');
     });
   });
+  return validCases && (e.id !== 'E4' || matchesE4(data));
 }
 
 function node(doc, tag, text, className) {
@@ -65,7 +79,7 @@ function renderCitations(doc, result) {
 }
 
 export function renderEvaluation({ data, document: doc, elements, baseUrl = globalThis.location?.href ?? 'https://example.invalid/projects/evidencedesk/' }) {
-  const { status, content, summary, metrics, selector, caseOutput, links } = elements;
+  const { status, content, summary, metrics, selector, caseOutput, links, filter, count } = elements;
   content.hidden = true;
   metrics.replaceChildren();
   caseOutput.replaceChildren();
@@ -90,17 +104,20 @@ export function renderEvaluation({ data, document: doc, elements, baseUrl = glob
     card.append(comparison);
     metrics.append(card);
   }
-  for (const item of data.cases) {
-    const question = item.question.length > 100 ? `${item.question.slice(0, 97)}…` : item.question;
-    const option = node(doc, 'option', `${question} · ${item.id}`);
-    option.value = item.id;
-    selector.append(option);
-  }
+  const query = new URL(baseUrl).searchParams;
+  const groups = new Map([
+    ['all', () => true],
+    ['answerable', item => item.kind === 'answerable'],
+    ['uncertain', item => ['ambiguous', 'unanswerable'].includes(item.kind)],
+    ['withheld', item => item.kind === 'answerable' &&
+      item.baseline.status === 'answered' && item.candidate.status === 'abstained'],
+  ]);
+  let visible = [];
   const renderCase = () => {
     caseOutput.replaceChildren();
-    const item = data.cases.find((entry) => entry.id === selector.value);
+    const item = visible.find((entry) => entry.id === selector.value);
     if (!item) {
-      caseOutput.append(node(doc, 'p', 'No cases were included in this recorded comparison.'));
+      caseOutput.append(node(doc, 'p', (data.cases.length ? 'No cases match this selection.' : 'No cases were included in this recorded comparison.')));
       return;
     }
     caseOutput.append(node(doc, 'h3', item.question));
@@ -117,9 +134,45 @@ export function renderEvaluation({ data, document: doc, elements, baseUrl = glob
     }
     caseOutput.append(comparison);
   };
-  selector.value = data.cases[0]?.id ?? '';
-  selector.addEventListener('change', renderCase);
-  renderCase();
+  const update = preferred => {
+    const matches = groups.get(filter?.value) ?? groups.get('all');
+    visible = data.cases.filter(matches);
+    selector.replaceChildren();
+    for (const item of visible) {
+      const question = item.question.length > 100 ? item.question.slice(0, 97) + '…' : item.question;
+      const option = node(doc, 'option', item.id + ' · ' + question);
+      option.value = item.id;
+      selector.append(option);
+    }
+    selector.disabled = !visible.length;
+    selector.value = visible.some(item => item.id === preferred) ? preferred : visible[0]?.id ?? '';
+    if (count) count.textContent = visible.length + ' of ' + data.cases.length + ' cases';
+    renderCase();
+  };
+  const syncAddress = () => {
+    const history = doc.defaultView?.history;
+    if (!history) return;
+    const url = new URL(doc.location.href);
+    if (filter && filter.value !== 'all') url.searchParams.set('group', filter.value);
+    else url.searchParams.delete('group');
+    if (selector.value) url.searchParams.set('case', selector.value);
+    else url.searchParams.delete('case');
+    url.hash = 'follow-up-evaluation';
+    history.replaceState(history.state, '', url);
+  };
+  if (filter) {
+    const group = query.get('group');
+    filter.value = groups.has(group) ? group : 'all';
+    filter.addEventListener('change', () => {
+      update(selector.value);
+      syncAddress();
+    });
+  }
+  selector.addEventListener('change', () => {
+    renderCase();
+    syncAddress();
+  });
+  update(query.get('case'));
   for (const link of e.links ?? []) {
     const url = safeLink(link.url, baseUrl);
     if (!url) continue;
@@ -141,12 +194,16 @@ export async function loadRecordedEvaluation({ fetchImpl = globalThis.fetch, doc
     summary: doc.querySelector('#follow-up-summary'), metrics: doc.querySelector('#follow-up-metrics'),
     selector: doc.querySelector('#follow-up-case'), caseOutput: doc.querySelector('#follow-up-case-output'),
     links: doc.querySelector('#follow-up-links'),
+    filter: doc.querySelector('#follow-up-filter'), count: doc.querySelector('#follow-up-count'),
   };
   try {
     const response = await fetchImpl('./evaluation-followup.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('missing');
     const data = await response.json();
-    return renderEvaluation({ data, document: doc, elements, baseUrl: doc.location?.href ?? globalThis.location?.href });
+    return renderEvaluation({
+      data: data?.evaluation?.id === 'E4' ? data : null,
+      document: doc, elements, baseUrl: doc.location?.href ?? globalThis.location?.href,
+    });
   } catch {
     elements.content.hidden = true;
     elements.status.textContent = 'Follow-up evaluation is not available yet. The recorded comparison file is missing or could not be read.';

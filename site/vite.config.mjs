@@ -27,6 +27,8 @@ export default defineConfig({
         '/projects/evidencedesk/',
         '/projects/postgres-migration-rehearsal/',
         '/projects/skill-studio/',
+        '/results/evidencedesk/',
+        '/results/navigation/',
       ]);
       server.middlewares.use((request, _response, next) => {
         const path = request.url?.split('?')[0];

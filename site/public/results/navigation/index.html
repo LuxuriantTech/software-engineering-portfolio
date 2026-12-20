@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le passage déplacé · Atelier de navigation 03</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<meta name="description" content="Teste quatre robots sur des cartes synthétiques, ouvre un passage et rejoue les échecs. Les trajets sont calculés dans ton navigateur.">
+<script defer src="./engine.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/#research"><svg aria-hidden="true" viewBox="0 0 42 32"><path d="M1 27H13V5H29V27H41" fill="none" stroke="currentColor" stroke-width="6"/><path d="M1 5H6 M36 5H41" stroke="currentColor" stroke-width="6"/></svg> Portfolio <span>/ Navigation</span></a>
+  <nav aria-label="Dans le carnet"><a href="#atelier">Simuler</a><a href="#serie" id="series-link" hidden>Résultats</a><a href="#methode">Méthode</a></nav>
+</header>
+<main>
+<section id="atelier">
+  <div class="title">
+    <div><p class="label">Robotique en simulation · Atelier personnel</p>
+    <h1>Le passage déplacé</h1></div>
+    <p>Les passages ont changé depuis le dernier relevé. Compare quatre façons de trouver la sortie avec une carte périmée.</p>
+  </div>
+  <p role="status" id="notice">Sur les 300 premiers trajets synthétiques, Exploration arrive 300 fois et Voisinage 295. Sur les 600 autres, ils arrivent respectivement 600 et 589 fois. Les deux séries utilisent le même générateur. Active JavaScript pour tester les quatre robots.</p>
+  <div id="simulation" hidden>
+  <div class="workspace">
+    <div class="lab">
+      <div class="toolbar">
+        <label>Carte <select id="mapIndex"></select></label>
+        <label>Trajet <select id="pairIndex"></select></label>
+        <button id="edit" aria-pressed="false">Modifier les murs</button>
+      </div>
+      <div class="canvas" id="canvas">
+        <svg id="map" role="img" aria-labelledby="mapText" viewBox="0 0 624 432"></svg>
+        <div id="cells" aria-label="Cases modifiables" role="group" hidden></div>
+      </div>
+      <p id="message" role="status"></p>
+      <p id="editorStatus" role="status" hidden></p>
+      <div class="legend">
+        <span><b class="dot"></b>Départ</span><span><b class="finish"></b>But</span>
+        <span><b class="block"></b>Mur</span><span><b class="delta"></b>Changement</span>
+        <span id="source"></span>
+      </div>
+      <div class="player">
+        <button class="primary" id="play">Rejouer</button>
+        <button id="back" aria-label="Action précédente">←</button>
+        <button id="next" aria-label="Action suivante">→</button>
+        <input type="range" min="0" max="51" id="step" aria-label="Action du robot">
+        <output for="step" id="count"></output>
+      </div>
+  <div id="editor" hidden>
+    <div><h3>Modifie la carte réelle</h3><p>Clique sur une case pour ajouter ou retirer un mur. Au clavier, utilise les flèches puis Entrée. Le robot garde le même plan de départ. Le budget est recalculé après chaque changement.</p></div>
+    <button id="undo">Annuler le dernier mur</button>
+    <button id="done">Terminer</button>
+  </div>
+    </div>
+    <div class="sidebar">
+      <div class="sidehead"><h2>Quatre stratégies</h2><span id="budget"></span></div>
+      <p class="small">Choisis un robot. Les barres indiquent la part du budget consommée.</p>
+      <div id="strategies" role="group" aria-label="Robot représenté"></div>
+      <div class="detail">
+        <div class="line"><strong id="headline"></strong><span id="position"></span></div>
+        <p id="event" aria-live="polite"></p>
+        <div class="switch" role="group" aria-label="Plan affiché">
+          <button id="world" aria-pressed="true">Carte réelle</button>
+          <button id="memory" aria-pressed="false">Mémoire du robot</button>
+        </div>
+      </div>
+      <p class="privacy">Le fichier JSON reste sur cet appareil. Taille maximale de 8 Ko.</p>
+      <p id="importStatus" role="status"></p>
+      <div class="tools">
+        <button id="reset">Rétablir</button>
+        <button id="download">Exporter le trajet</button>
+        <button id="load">Importer</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+  <aside class="challenge">
+    <div><div class="label">À toi de jouer · Carte 14, trajet 03</div>
+    <h2>Une seule ouverture suffit-elle ?</h2>
+    <p>Le robot qui observe ses voisins épuise ses 57 actions sans toucher un mur. Repère où il fait demi-tour et ouvre une case pour le faire arriver.</p>
+    <p id="challengeResult" role="status"></p></div>
+    <button id="solve">Comparer les robots</button>
+    <button id="challenge">Essayer le défi <span>↗</span></button>
+  </aside>
+</div>
+</section>
+<section id="serie" hidden>
+  <div class="label">Série de développement · Données synthétiques</div>
+  <h2>300 trajets, quatre façons de décider</h2>
+  <p class="intro">Chaque robot part du même endroit avec le même plan initial. Les 30 cartes ont chacune dix trajets. Les modifications de l’atelier ne changent jamais ces résultats.</p>
+  <div class="results">
+    <table><caption>Les totaux incluent les échecs.</caption>
+    <thead><tr><th>Robot</th><th>Arrivées</th><th>Chocs</th><th>Actions</th></tr></thead>
+    <tbody id="metrics"></tbody></table>
+    <p id="finding"></p>
+  </div>
+  <div class="chartHead"><h3>Arrivées par carte</h3><span>Une colonne par carte · maximum 10</span></div>
+  <div id="chart"></div>
+  <p id="chartLabel">Choisis une colonne pour rejouer la carte. Les cinq premières sont restées inchangées.</p>
+  <div class="failures"><strong>Rejouer les échecs du voisinage</strong><div id="fails"></div></div>
+  <button id="csv">Télécharger les 1 200 essais · CSV ↓</button>
+  <div class="extra">
+    <div class="label">Série B · 60 autres cartes synthétiques</div>
+    <h3>La règle aide-t-elle ailleurs ?</h3>
+    <p id="replication"></p>
+    <p>Les cartes B01 à B60 apparaissent dans le sélecteur. Elles proviennent du même générateur. Ces résultats ne prédisent pas ceux d’un autre environnement.</p>
+    <div class="failures"><strong>Cas à comparer</strong><div id="failsB"></div></div>
+    <button id="csvB">Télécharger la série B · CSV ↓</button>
+  </div>
+</section>
+<section id="methode">
+  <div class="label">Méthode · Simulation</div>
+  <h2>Ce qu’un robot peut savoir</h2>
+  <div class="lessons">
+    <div><h3>01 / Le capteur</h3><p>Seuls Voisinage et Exploration peuvent voir les quatre cases adjacentes. Plan figé attend ou répète sa tentative s’il est bloqué. Dans la vue Mémoire du robot, les marques orange repèrent les différences découvertes par rapport au plan de départ.</p></div>
+    <div><h3>02 / La décision</h3><p>Les quatre robots cherchent le chemin le plus court sur leur carte. Quand il ne connaît plus de chemin vers le but, Exploration cherche une case accessible et non visitée qui touche un mur encore à vérifier. Avancer, attendre ou heurter un mur coûte une action.</p></div>
+    <div><h3>03 / La limite</h3><p>Le simulateur accorde trois fois la distance minimale réelle. Il garde cette distance pour lui. Les capteurs sont parfaits et les murs ne bougent pas durant le trajet. Ces règles n’ont pas été testées sur un robot physique.</p></div>
+  </div>
+  <details><summary>Reproduire les résultats</summary>
+    <p>Les 30 cartes initiales et les 60 suivantes sont générées avec les graines 20261220 et 755029. Les cinq premières cartes de chaque série ont gardé leurs passages. Les autres changent de configuration entre le relevé et le trajet.</p>
+    <p>Pour chaque carte, dix couples de lignes fixent le départ et le but. Les quatre stratégies disposent du même budget pour chaque trajet. Les choix en cas d’égalité suivent l’ordre droite, haut, bas, gauche. Le moteur rejoue les 3 600 essais dans ton navigateur, y compris les échecs.</p>
+    <p>Quand il ne connaît plus de chemin vers le but, Exploration cherche une case accessible, non visitée, qui touche un mur encore à vérifier. Il minimise la distance à parcourir jusqu’à cette case, plus deux fois sa distance de Manhattan au but.</p>
+    <p>Les indices des lignes commencent à zéro dans les deux fichiers JSON. Dans les tableaux CSV, ils commencent à un. Les trajets modifiés ne changent pas ces tableaux.</p>
+    <div class="files"><a href="./cartes.json" download>30 cartes (JSON)</a><a href="./extra.json" download>60 cartes (JSON)</a><a href="./engine.js" download>Moteur (JavaScript)</a></div>
+  </details>
+</section>
+</main>
+<footer><a href="/#research">← Portfolio</a><a href="/results/evidencedesk/">Comparer les réponses d’EvidenceDesk →</a></footer>
+</body>
+</html>

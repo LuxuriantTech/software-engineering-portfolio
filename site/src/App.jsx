@@ -918,16 +918,16 @@ function Work() {
 }
 
 function Research() {
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(1);
   const metric = comparisons[selected];
   return (
     <section className="research" id="research" tabIndex={-1} aria-labelledby="study-title">
       <div className="study-layout page-grid">
         <div className="study-copy">
           <p className="section-label">Project evaluation · EvidenceDesk E4</p>
-          <h2 id="study-title">Can citation precision double without a single new correct answer?</h2>
-          <p>I compared two versions of my document assistant on the same 28 synthetic questions. The documents, model settings and scoring rules stayed fixed.</p>
-          <p>Both versions missed the quality targets. This small development set tells me what to check next before trying the system on real documents.</p>
+          <h2 id="study-title">Both versions got the same 2 of 18 answers right</h2>
+          <p>E4 compares two versions of EvidenceDesk on 28 synthetic questions. The documents resolve 18. The other ten are ambiguous or lack enough evidence.</p>
+          <p>Neither version met the quality targets. The second version stopped answering <a href="/projects/evidencedesk/?group=withheld#follow-up-evaluation">five questions the documents could resolve</a>.</p>
           <div className="study-links">
             <a href="/projects/evidencedesk/#follow-up-evaluation">Inspect all 28 cases</a>
             <a href="https://github.com/LuxuriantTech/evidencedesk/tree/6a42e9f70453c6c0f64e528d2625210eaa90c021/docs/evaluations/answer-quality-20261023/e4" target="_blank" rel="noopener noreferrer">Protocol &amp; results</a>
@@ -935,23 +935,40 @@ function Research() {
           </div>
         </div>
         <div className="study-figure">
-          <div className="topic-filter" role="group" aria-label="Compare evaluation metrics">
-            {comparisons.map(({ label }, i) => <button key={label} type="button" aria-pressed={i === selected}
-              onClick={() => setSelected(i)}>{label}</button>)}
+          <div className="metric-table" role="group" aria-label="Select an E4 result to inspect">
+            <div className="metric-grid metric-head" aria-hidden="true">
+              <span>Measure</span><span>First version</span><span>Second version</span>
+            </div>
+            {[1, 0, 2].map((i) => {
+              const { label, counts } = comparisons[i];
+              return <button key={label} type="button" className="metric-grid" aria-pressed={i === selected}
+                onClick={() => setSelected(i)} aria-controls="metric-detail">
+                <strong>{label}</strong>
+                {counts.map(([correct, total], j) => (
+                  <span key={j}>
+                    <span className="metric-sr">{j ? "Second version" : "First version"}</span>
+                    <b>{Number((100 * correct / total).toFixed(1))}%</b>
+                    <small>{`${correct} of ${total}`}</small>
+                  </span>
+                ))}
+              </button>;
+            })}
           </div>
-          <div aria-live="polite" aria-atomic="true">
-            {metric.counts.map(([correct, total], i) => (
-              <div className="study-row" key={i}>
-                <p><strong>{i ? "Candidate" : "Baseline"}</strong><b>{Math.round(correct / total * 100)}%</b></p>
-                <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
-                  <rect width="100" height="16" fill="#e6e2d9" />
-                  <rect width={correct / total * 100} height="16" fill={i ? "#1748dd" : "#151512"} />
-                </svg>
-                <small>{correct} of {total} {metric.unit}</small>
-              </div>
-            ))}
-            <p className="study-note">{metric.explanation}</p>
+          <div className="study-note" id="metric-detail" aria-live="polite" aria-atomic="true">
+            <p>{metric.explanation}</p>
+            <a href={`/projects/evidencedesk/${metric.link}#follow-up-evaluation`}>{metric.action} →</a>
           </div>
+        </div>
+      </div>
+      <div className="lab-links page-grid">
+        <h3 className="section-label">Try the experiments · In French</h3>
+        <div>
+          <a href="/results/evidencedesk/" hrefLang="fr">Inspect 24 new EvidenceDesk cases ↗</a>
+          <p>What happens when a log has no reading at the requested time? Compare recorded answers from a separate development set.</p>
+        </div>
+        <div>
+          <a href="/results/navigation/" hrefLang="fr">Test four navigation strategies ↗</a>
+          <p>Move a wall, replay a route and compare the robots. The simulator also runs 900 routes across 90 synthetic maps.</p>
         </div>
       </div>
     </section>
@@ -1110,6 +1127,20 @@ function PortfolioExperience() {
   const lastDocumentTriggerRef = useRef(null);
   useScrollProgress();
   useControlPressFeedback();
+
+  // A direct link can be resolved before React has mounted its destination.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || window.scrollY) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target || !target.matches("main, section, article")) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (cancelled || window.location.hash !== hash || window.scrollY) return;
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   function openDocument(documentId, trigger) {
     lastDocumentTriggerRef.current = trigger;

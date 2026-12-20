@@ -30,10 +30,11 @@
 <p class="eyebrow">EvidenceDesk · Document review</p>
 <p class="quiet demo-disclosure">Interactive demo · Fictional data · Full tool runs locally</p>
 <h1>An answer you can trace to its source.</h1>
-<p class="lede">Inspect answers beside their sources. The latest change abstains more often, but still answers only 2/18 questions correctly in its frozen synthetic follow-up. The prototype remains experimental.</p>
+<p class="lede">Inspect answers beside their sources. In a follow-up test, each version answered 2 of 18 answerable questions correctly. The prototype remains experimental.</p>
 <div class="actions" aria-label="EvidenceDesk actions">
 <a class="action primary" href="#follow-up-evaluation">Compare recorded answers</a>
 <a class="action" href="#interactive-demo">Prepared examples</a>
+<a class="action" href="/results/evidencedesk/" hreflang="fr">24 separate development cases (FR)</a>
 <a class="action" href="https://github.com/LuxuriantTech/evidencedesk/tree/main">GitHub</a>
 <a class="action" href="mailto:mehajardian@gmail.com?subject=EvidenceDesk">Contact me</a>
 </div>
@@ -50,8 +51,16 @@
 <p>Recorded evaluation; no live model or backend call. The evaluation uses a synthetic corpus. Results apply only to the recorded scope and cases; they do not establish performance on other documents or production traffic.</p>
 <p id="follow-up-status" class="quiet" role="status" aria-live="polite">Loading the recorded comparison…</p>
 <div id="follow-up-content" hidden>
-<p id="follow-up-summary"></p>
+<details><summary>Test conditions and source revisions</summary><p id="follow-up-summary"></p></details>
 <div id="follow-up-metrics" class="grid two" aria-label="Baseline and candidate metrics"></div>
+<div class="demo-controls"><label for="follow-up-filter">Show questions</label>
+<select id="follow-up-filter" aria-controls="follow-up-case">
+<option value="all">All questions</option>
+<option value="withheld">Answers the second version withheld</option>
+<option value="uncertain">Ambiguous or missing evidence</option>
+<option value="answerable">Answerable questions</option>
+</select>
+<output id="follow-up-count" for="follow-up-filter"></output></div>
 <div class="demo-controls"><label for="follow-up-case">Recorded case</label><select id="follow-up-case" aria-controls="follow-up-case-output"></select></div>
 <div id="follow-up-case-output" aria-live="polite"></div>
 <ul id="follow-up-links"></ul>

@@ -1,15 +1,18 @@
-// EvidenceDesk E4. See tests/research.test.mjs for the link to the recorded evaluation.
+// E4 is a recorded development comparison. research.test.mjs checks the raw denominators.
 export const comparisons = [
   {
-    label: "Citation precision", unit: "citations correct", counts: [[2, 10], [2, 5]],
-    explanation: "Across the 18 answerable questions, the second version returned half as many citations. The same two were correct, so precision doubled.",
+    label: "Correct citations", counts: [[2, 10], [2, 5]],
+    explanation: "On the 18 answerable questions, the second version cited five passages instead of ten. The same two citations were correct.",
+    link: "?group=answerable", action: "Compare the original citations",
   },
   {
-    label: "Answer accuracy", unit: "answers correct", counts: [[2, 18], [2, 18]],
-    explanation: "The same two answers were correct. On five answerable questions, the system went from attempting an answer to declining to answer.",
+    label: "Correct answers", counts: [[2, 18], [2, 18]],
+    explanation: "Both versions answered the same two questions correctly. In one failure, the assistant cited a reading from 10:40 for a question about 10:15.",
+    link: "?case=e4-a10", action: "Inspect the wrong reading",
   },
   {
-    label: "Correct abstention", unit: "cases handled correctly", counts: [[3, 10], [5, 10]],
-    explanation: "On the ten ambiguous or unanswerable questions, the second version handled two more cases correctly under the original scoring rules.",
+    label: "Correct abstentions", counts: [[3, 10], [5, 10]],
+    explanation: "Ten questions were ambiguous or lacked evidence. The second version correctly withheld a definite answer in two more cases.",
+    link: "?group=uncertain", action: "Inspect the ten uncertain cases",
   },
 ];

@@ -42,3 +42,14 @@ test("project shortcuts lead to demos while implementation detail stays optional
   assert.match(html, /Entity Resolution calculates a simple pair score/);
   assert.doesNotMatch(html, /ToolCall Replay and Entity Resolution show prepared/);
 });
+
+test("E4 opens with the unchanged fact score and a link to the five lost attempts", () => {
+  const study = html.match(/<section class="research"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(study);
+  assert.match(study, /2 of 18/);
+  assert.match(study, /2 of 10/);
+  assert.match(study, /2 of 5/);
+  assert.match(study, /3 of 10/);
+  assert.match(study, /5 of 10/);
+  assert.match(study, /\?group=withheld/);
+});

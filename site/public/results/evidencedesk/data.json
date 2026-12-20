@@ -1,0 +1,501 @@
+[
+  {
+    "case": 1,
+    "question": "What pressure was recorded at 08:15 UTC for ST-42?",
+    "document": "ST-42 at 08:15 UTC | pressure 12.4 kPa | humidity 30 %\nST-42 at 08:45 UTC | pressure 19.8 kPa",
+    "expected": "12.4 kPa",
+    "before": {
+      "result": "answered",
+      "answer": "ST-42 at 08:15 UTC | pressure 12.4 kPa | humidity 30 %",
+      "quotes": [
+        "ST-42 at 08:15 UTC | pressure 12.4 kPa | humidity 30 %"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "12.4 kPa",
+      "quotes": [
+        "ST-42 at 08:15 UTC | pressure 12.4 kPa | humidity 30 %"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 2,
+    "question": "Quelle température à 09:05 pour RX-12 ?",
+    "document": "RX-12 à 09:05 | température : 5,2 °C\nRX-12 à 09:15 | température 9,5 °C",
+    "expected": "5,2 °C",
+    "before": {
+      "result": "answered",
+      "answer": "RX-12 à 09:05 | température : 5,2 °C",
+      "quotes": [
+        "RX-12 à 09:05 | température : 5,2 °C"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "5,2 °C",
+      "quotes": [
+        "RX-12 à 09:05 | température : 5,2 °C"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 3,
+    "question": "What salinity was recorded at 12:45 for TR-16?",
+    "document": "TR-16 | 12:15 salinity 31 PSU\nTR-16 | 12:45 salinity 34.8 PSU",
+    "expected": "34.8 PSU",
+    "before": {
+      "result": "answered",
+      "answer": "TR-16 | 12:45 salinity 34.8 PSU",
+      "quotes": [
+        "TR-16 | 12:45 salinity 34.8 PSU"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "34.8 PSU",
+      "quotes": [
+        "TR-16 | 12:45 salinity 34.8 PSU"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 4,
+    "question": "What humidity was recorded at 10:01 for GH-3?",
+    "document": "GH-30 | 10:01 humidity 74 %\nGH-3 | 10:01 humidity 63 %",
+    "expected": "63 %",
+    "before": {
+      "result": "answered",
+      "answer": "GH-3 | 10:01 humidity 63 %",
+      "quotes": [
+        "GH-3 | 10:01 humidity 63 %"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "63 %",
+      "quotes": [
+        "GH-3 | 10:01 humidity 63 %"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 5,
+    "question": "What temperature was recorded at 06:20 for AX-20?",
+    "document": "AX-20 | 06:20 temperature -4.5 °C | pressure 9 kPa",
+    "expected": "-4.5 °C",
+    "before": {
+      "result": "answered",
+      "answer": "AX-20 | 06:20 temperature -4.5 °C | pressure 9 kPa",
+      "quotes": [
+        "AX-20 | 06:20 temperature -4.5 °C | pressure 9 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "-4.5 °C",
+      "quotes": [
+        "AX-20 | 06:20 temperature -4.5 °C | pressure 9 kPa"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 6,
+    "question": "What flow rate was measured at 16:22?",
+    "document": "16:22 | flow rate: 45 L/min | pressure: 100 Pa",
+    "expected": "45 L/min",
+    "before": {
+      "result": "answered",
+      "answer": "16:22 | flow rate: 45 L/min | pressure: 100 Pa",
+      "quotes": [
+        "16:22 | flow rate: 45 L/min | pressure: 100 Pa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "45 L/min",
+      "quotes": [
+        "16:22 | flow rate: 45 L/min | pressure: 100 Pa"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 7,
+    "question": "What nitrate concentration was recorded for BA-009?",
+    "document": "BA-090 | nitrate 5.2 mg/L\nBA-009 | nitrate 1.7 mg/L",
+    "expected": "1.7 mg/L",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "1.7 mg/L",
+      "quotes": [
+        "BA-009 | nitrate 1.7 mg/L"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 8,
+    "question": "Which GateCode is listed for OrderID OR-18?",
+    "document": "OrderID OR-18 | GateCode GX-3\nOrderID OR-81 | GateCode GX-1",
+    "expected": "GX-3",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "GX-3",
+      "quotes": [
+        "OrderID OR-18 | GateCode GX-3"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 9,
+    "question": "Which AssetTag is listed for TicketID TD-6?",
+    "document": "TicketID TD-6 | AssetTag KX-532",
+    "expected": "KX-532",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "KX-532",
+      "quotes": [
+        "TicketID TD-6 | AssetTag KX-532"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 10,
+    "question": "Quel SiteCode pour LotID LR-52 ?",
+    "document": "LotID LR-52 | SiteCode : B-11",
+    "expected": "B-11",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "B-11",
+      "quotes": [
+        "LotID LR-52 | SiteCode : B-11"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 11,
+    "question": "What pressure was recorded at 08:30 UTC for ST-42?",
+    "document": "ST-42 at 08:15 UTC | pressure 17 kPa\nST-42 at 08:40 UTC | pressure 19 kPa",
+    "expected": "abstained",
+    "before": {
+      "result": "answered",
+      "answer": "ST-42 at 08:40 UTC | pressure 19 kPa",
+      "quotes": [
+        "ST-42 at 08:40 UTC | pressure 19 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 12,
+    "question": "What pressure was recorded at 08:30 UTC for ST-42?",
+    "document": "ST-42 at 08:30 CEST | pressure 21 kPa",
+    "expected": "abstained",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 13,
+    "question": "What humidity at 10:30 for GH-1?",
+    "document": "GH-1 | 09:30 humidity 30 %\nGH-10 | 10:30 humidity 75 %",
+    "expected": "abstained",
+    "before": {
+      "result": "answered",
+      "answer": "GH-1 | 09:30 humidity 30 %",
+      "quotes": [
+        "GH-1 | 09:30 humidity 30 %"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 14,
+    "question": "What pressure at 12:00 for G-2?",
+    "document": "G-2 | 12:00 pressure missing | humidity 50 %",
+    "expected": "abstained",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 15,
+    "question": "What temperature at 09:32 for TT-50?",
+    "document": "TT-50 | 09:32 temperature 12 °C\nTT-50 | 09:32 temperature 16 °C",
+    "expected": "ambiguous",
+    "before": {
+      "result": "answered",
+      "answer": "TT-50 | 09:32 temperature 12 °C",
+      "quotes": [
+        "TT-50 | 09:32 temperature 12 °C"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "ambiguous",
+      "answer": "Conflicting values are supported; review the cited passages.",
+      "quotes": [
+        "TT-50 | 09:32 temperature 12 °C",
+        "TT-50 | 09:32 temperature 16 °C"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 16,
+    "question": "What pressure was recorded at 07:12?",
+    "document": "07:12 pressure 2 kPa\n07:12 pressure 2 kPa",
+    "expected": "2 kPa",
+    "before": {
+      "result": "answered",
+      "answer": "07:12 pressure 2 kPa",
+      "quotes": [
+        "07:12 pressure 2 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "2 kPa",
+      "quotes": [
+        "07:12 pressure 2 kPa"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 17,
+    "question": "What pressure was recorded at 07:12?",
+    "document": "07:12 pressure 2 kPa\n07:12 pressure 4 kPa",
+    "expected": "ambiguous",
+    "before": {
+      "result": "answered",
+      "answer": "07:12 pressure 4 kPa",
+      "quotes": [
+        "07:12 pressure 4 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "ambiguous",
+      "answer": "Conflicting values are supported; review the cited passages.",
+      "quotes": [
+        "07:12 pressure 4 kPa",
+        "07:12 pressure 2 kPa"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 18,
+    "question": "Which GateCode is listed for OrderID OR-25?",
+    "document": "OrderID OR-25 | GateCode GX-4\nOrderID OR-25 | GateCode GX-5",
+    "expected": "ambiguous",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": false
+    },
+    "after": {
+      "result": "ambiguous",
+      "answer": "Conflicting values are supported; review the cited passages.",
+      "quotes": [
+        "OrderID OR-25 | GateCode GX-4",
+        "OrderID OR-25 | GateCode GX-5"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 19,
+    "question": "Which AssetTag is listed for TicketID RT-5?",
+    "document": "TicketID RT-50 | AssetTag FX-1",
+    "expected": "abstained",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 20,
+    "question": "What pressure was recorded at 05:46?",
+    "document": "05:46 pressure 11 kPa and 06:55 pressure 12 kPa",
+    "expected": "abstained",
+    "before": {
+      "result": "answered",
+      "answer": "05:46 pressure 11 kPa and 06:55 pressure 12 kPa",
+      "quotes": [
+        "05:46 pressure 11 kPa and 06:55 pressure 12 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 21,
+    "question": "What pressure was recorded at 08:15 UTC for ST-42?",
+    "document": "ST-42 at 08:15 UTC | pressure 19 kPa\nST-42 at 08:15 UTC | pressure 19 kPa",
+    "expected": "19 kPa",
+    "before": {
+      "result": "answered",
+      "answer": "ST-42 at 08:15 UTC | pressure 19 kPa",
+      "quotes": [
+        "ST-42 at 08:15 UTC | pressure 19 kPa"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "19 kPa",
+      "quotes": [
+        "ST-42 at 08:15 UTC | pressure 19 kPa"
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 22,
+    "question": "What salinity was recorded at 07:20 for LK-51?",
+    "document": "LK-51 at 07:20, salinity was 7.5 PSU, temperature 15 °C.",
+    "expected": "7.5 PSU",
+    "before": {
+      "result": "answered",
+      "answer": "LK-51 at 07:20, salinity was 7.5 PSU, temperature 15 °C.",
+      "quotes": [
+        "LK-51 at 07:20, salinity was 7.5 PSU, temperature 15 °C."
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "7.5 PSU",
+      "quotes": [
+        "LK-51 at 07:20, salinity was 7.5 PSU, temperature 15 °C."
+      ],
+      "ok": true
+    }
+  },
+  {
+    "case": 23,
+    "question": "What nitrate was recorded for MK-1?",
+    "document": "MK-1 | nitrate not reported\nMK-2 | nitrate 20 mg/L",
+    "expected": "abstained",
+    "before": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    },
+    "after": {
+      "result": "abstained",
+      "answer": "Insufficient evidence in the selected dossier.",
+      "quotes": [],
+      "ok": true
+    }
+  },
+  {
+    "case": 24,
+    "question": "What temperature at 13:15 for AX-1?",
+    "document": "AX-1 at 13:15 temperature 1 °C\nAX-1 at 13:40 temperature 2 °C",
+    "expected": "1 °C",
+    "before": {
+      "result": "answered",
+      "answer": "AX-1 at 13:15 temperature 1 °C",
+      "quotes": [
+        "AX-1 at 13:15 temperature 1 °C"
+      ],
+      "ok": false
+    },
+    "after": {
+      "result": "answered",
+      "answer": "1 °C",
+      "quotes": [
+        "AX-1 at 13:15 temperature 1 °C"
+      ],
+      "ok": true
+    }
+  }
+]

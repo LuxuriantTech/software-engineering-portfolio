@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { renderEvaluation, validateEvaluation, loadRecordedEvaluation } from '../public/projects/evidencedesk/recorded-evaluation.js';
 
@@ -121,4 +122,92 @@ test('empty cases render a clear state and citations can be empty', () => {
   const { document, elements } = harness();
   assert.equal(renderEvaluation({ data, document, elements }), true);
   assert.match(elements['#follow-up-case-output'].textContent, /No cases were included/);
+});
+
+test('deep links open a relevant group, preserve the selected case, and let the reader return to all 28', async () => {
+  const data = JSON.parse(await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url), 'utf8'));
+  const { document, elements } = harness();
+  elements.filter = new FakeElement('select');
+  elements.count = new FakeElement('span');
+  const baseUrl = 'https://portfolio.test/projects/evidencedesk/?group=withheld&case=e4-a14';
+  assert.equal(renderEvaluation({ data, document, elements, baseUrl }), true);
+  assert.equal(elements.selector.children.length, 5);
+  assert.equal(elements.selector.value, 'e4-a14');
+  assert.match(elements.caseOutput.textContent, /nitrate/);
+  elements.filter.value = 'all';
+  elements.filter.listeners.change();
+  assert.equal(elements.selector.children.length, 28);
+  assert.equal(elements.selector.value, 'e4-a14');
+  elements.filter.value = 'uncertain';
+  elements.filter.listeners.change();
+  assert.equal(elements.selector.children.length, 10);
+  assert.ok(elements.selector.value !== 'e4-a14');
+  assert.match(elements.count.textContent, /10 of 28/);
+});
+
+test('rejects duplicate case ids so a selector can never show the wrong record', () => {
+  const f = fixture();
+  f.cases[1].id = f.cases[0].id;
+  assert.equal(validateEvaluation(f), false);
+});
+
+test('sharing after changing the filter or question reopens the visible selection', async () => {
+  const data = JSON.parse(await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url), 'utf8'));
+  const { document, elements } = harness();
+  elements.filter = new FakeElement('select');
+  const baseUrl = 'https://portfolio.test/projects/evidencedesk/?group=withheld&case=e4-a14#follow-up-evaluation';
+  document.location.href = baseUrl;
+  const state = { retained: true };
+  document.defaultView = { history: { state, replaceState(value, _, url) {
+    assert.equal(value, state);
+    document.location.href = String(url);
+  } } };
+  renderEvaluation({ data, document, elements, baseUrl });
+  elements.filter.value = 'uncertain';
+  elements.filter.listeners.change();
+  let url = new URL(document.location.href);
+  assert.equal(url.searchParams.get('group'), 'uncertain');
+  assert.equal(url.searchParams.get('case'), elements.selector.value);
+  elements.selector.value = elements.selector.children[3].value;
+  elements.selector.listeners.change();
+  url = new URL(document.location.href);
+  assert.equal(url.searchParams.get('case'), elements.selector.value);
+  elements.filter.value = 'all';
+  elements.filter.listeners.change();
+  url = new URL(document.location.href);
+  assert.equal(url.searchParams.has('group'), false);
+  assert.equal(url.searchParams.get('case'), elements.selector.value);
+  assert.equal(url.hash, '#follow-up-evaluation');
+  assert.equal(url.pathname, '/projects/evidencedesk/');
+});
+
+test('the published E4 view rejects incomplete or inconsistent records before showing a score', async () => {
+  const recorded = JSON.parse(await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url), 'utf8'));
+  assert.equal(validateEvaluation(recorded), true);
+  for (const change of [
+    data => { data.cases = []; },
+    data => { data.cases.pop(); },
+    data => { data.cases[0].kind = 'other'; },
+    data => { data.cases[0].kind = 'ambiguous'; },
+    data => { data.cases[0].candidate.status = 'other'; },
+    data => { data.metrics.baseline.answerable_total = 17; },
+    data => { data.metrics.candidate.abstention_total = 11; },
+    data => { data.evaluation.id = 'different study'; },
+  ]) {
+    const data = structuredClone(recorded);
+    change(data);
+    const { document, elements } = harness();
+    const fetchImpl = async () => ({ ok: true, json: async () => data });
+    assert.equal(await loadRecordedEvaluation({ document, fetchImpl }), false, String(change));
+    assert.equal(elements.content.hidden, true);
+    assert.equal(elements.metrics.textContent, '');
+    assert.match(elements.status.textContent, /invalid format/i);
+  }
+});
+
+test('the frozen E4 cases, scores and provenance match the original public record', async () => {
+  // A new study needs its own record. Normalize only Git checkout line endings.
+  const source = await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url), 'utf8');
+  const digest = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex');
+  assert.equal(digest, '1fcbb4459c41b3fcea9a895d218cdfe9a55e4723ff36e06b87010d3a2263da77');
 });

@@ -24,16 +24,6 @@ button,summary,a,select{touch-action:manipulation}button{cursor:pointer}button.a
 @media(max-width:760px){.site-head,.site-header{align-items:flex-start;padding:10px 20px}.site-head nav,.site-header nav{width:100%;gap:2px 5px}.wrap,.evidence-main{width:min(100% - 32px,1328px);padding-top:24px}.actions>*{flex:0 1 auto}.demo-toolbar button,.button.small{min-height:44px}.recorded-workshop{margin-inline:0}}
 @media(max-width:430px){.site-head nav,.site-header nav{gap:2px}.site-head nav a,.site-header nav a{padding-inline:5px;font-size:.78rem}.wrap,.evidence-main{width:calc(100% - 28px)}.actions>*{flex:1 1 100%}.demo-toolbar>div{flex-wrap:wrap}.hero h1{font-size:clamp(2.7rem,13vw,3.3rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-/* Skill Studio keeps its content structure while adopting the portfolio palette. */
-.skill-studio,.hero .kicker,.evidence-hero .kicker,.evidence-section .label{color:#2f5cff}
-.hero,.section-grid,.architecture,.limits,.evidence-hero,.evidence-observation{background:#f4f1e8;border-color:#cbc6ba}
-.workflow,.recorded-workshop,.evidence-section{background:#fffdf7;border-color:#cbc6ba}
-.architecture-map .arch-card{background:#fffdf7;border-color:#cbc6ba}.architecture-map .arch-card.accent{background:#2f5cff;border-color:#2f5cff;color:#fffdf7}
-.arch-arrow,.evidence-back,.guide-timeline strong,.site-header .wordmark span{color:#2f5cff}
-.demo-section,.outputs{background:#151512;color:#fffdf7}.demo-section .kicker,.outputs .kicker{color:#f4ed53}.demo-shell,.output-card{background:#fffdf7;color:#151512;border-color:#cbc6ba}
-.demo-toolbar,.instruction-panel,.prepared-output,.synthetic-inputs,.diff-panel{background:#f4f1e8;border-color:#cbc6ba;color:#151512}
-.text-button{min-height:44px;padding:8px 12px;color:#2f5cff}.prepared-output.invalid{background:#fff0ed}.prepared-output.invalid #correspondence{color:#7d321f}
-.evidence-notice{border-left-color:#ff5a36;background:#fff0ed;color:#61170f}.evidence-data>p{background:#eef1ff;color:#172d74}.output-card header{background:#f4f1e8;border-color:#cbc6ba}.arch-card.accent span,.arch-card.accent small{color:#fffdf7}
 .terminal .site-head{background:#f4f1e8}.terminal .toolcall-state{background:#202728;color:#ece8de}
 
 .arch-card.accent :focus-visible{outline-color:#fffdf7}
@@ -41,3 +31,10 @@ main:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .hero{padding-top:clamp(48px,6vw,80px)}.hero h1 em{color:#2f5cff;font-style:normal}
 .demo-shell .kicker{color:#2847b8}.instruction-panel textarea{min-height:19rem}.demo-shell .synthetic-inputs .kicker{color:#2847b8}
 .terminal .site-foot{background:#f4f1e8;color:#625e55}.toolcall-evidence:focus-visible{outline:3px solid #c24120;outline-offset:3px}.hero-facts dt{color:#625e55}.arch-card.accent small{opacity:1}
+
+.invoices { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.invoices caption { text-align:left; padding-block:1rem }
+.invoices :is(th,td) { text-align:left; padding:.7em .25em; border-bottom:1px solid currentColor }
+#invoice-status,.score-note { font-weight:650; line-height:1.55 }
+#workspace-record { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:480px) { .invoices {font-size:.8rem} }

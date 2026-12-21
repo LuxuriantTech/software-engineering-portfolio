@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Repérez les ruptures et les ventes à perte, produit par produit. Import CSV local dans votre navigateur."
+    />
+    <title>Ventes et stocks · Vigie Rayon</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./site.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body class="retail">
+    <header>
+      <nav class="wrap return" aria-label="Portfolio"><a href="/#work">← Ardian Mehaj</a><a href="/projects/">Tous les projets</a></nav>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 20V12h4v8zm6 0V4h4v16zm6 0V8h4v12z" /></svg
+          >Vigie Rayon
+        </div>
+        <a href="https://github.com/LuxuriantTech/retail-data-platform"
+          >Code sur GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Ventes et stocks</h1>
+          <p>
+            Repérez les ruptures et les ventes à perte, produit par produit.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="practice">Essayer la papeterie</button>
+          <button id="reset">Recharger l’exemple</button
+          ><button class="primary" id="import">Importer un CSV ↑</button
+          ><input id="file" type="file" accept=".csv,text/csv" hidden />
+        </div>
+      </div>
+      <div class="source">
+        <span id="source" data-example="Épicerie"></span>
+        <details>
+          <summary>Format CSV et confidentialité</summary>
+          <p>
+            Une ligne par référence. Ventes en unités, prix et coût unitaires en
+            euros. Le stock est bas dès qu’il atteint le seuil. La dernière
+            ligne de l’exemple contient une erreur volontaire. Utilisez un
+            fichier UTF-8 de 1 Mio maximum, séparé par des virgules ou des
+            points-virgules, avec les colonnes du modèle et au plus 5 000
+            lignes. Une seule ligne par enregistrement.
+          </p>
+          <p>
+            Le fichier reste dans cet onglet. N’utilisez pas de données
+            sensibles. Rechargez l’exemple pour effacer votre import de la vue.
+          </p>
+          <a download="retail-data-platform.csv" href="./sample.csv"
+            >Télécharger le modèle CSV ↓</a
+          >
+        </details>
+      </div>
+      <noscript
+        >Activez JavaScript pour utiliser les calculs dans cet onglet.</noscript
+      >
+      <p id="error" role="alert" hidden></p>
+      <div id="status" role="status" class="sr"></div>
+      <details class="box">
+        <summary>Comment vérifier les chiffres et la reprise d’un import ?</summary>
+        <p>Choisissez « Essayer la papeterie ». Trouvez le produit en rupture, la vente à perte et la ligne exclue du total. <a download href="./papeterie.csv">Télécharger le fichier</a></p>
+        <details><summary>Voir le corrigé de la papeterie</summary><p>Le carnet est en rupture. Les classeurs génèrent une perte de 2,40 €. La quantité de règles manque à la ligne 6. Les quatre lignes valides représentent 124,20 € de ventes et 40,00 € de marge brute.</p></details>
+        <p>Ce tableau lit le CSV dans votre navigateur. Le traitement PostgreSQL se teste séparément en local. Un test arrête le processus après le premier fichier enregistré, reprend les quatre autres et vérifie que le rejeu n’ajoute aucune ligne.</p>
+        <a href="https://github.com/LuxuriantTech/retail-data-platform/blob/08899f89c28b4f8b8f859c81134b35ef67caa74b/tests/test_crash.py">Examiner le test de reprise</a>
+      </details>
+      <div id="view"></div>
+      <details id="issues" hidden>
+        <summary></summary>
+        <ol></ol>
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>Calculs dans votre navigateur · Aucun fichier envoyé</span
+      ><a href="/projects/procurement-ai-copilot/"
+        >Comparer des offres ↗</a
+      >
+    </footer>
+  </body>
+</html>

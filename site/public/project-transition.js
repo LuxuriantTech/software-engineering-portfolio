@@ -5,7 +5,9 @@
     "toolcall-replay": "ToolCall Replay",
     "entity-resolution-workbench": "Entity Resolution Workbench",
     "postgres-migration-rehearsal": "PostgreSQL Migration Rehearsal",
-    "skill-studio": "Skill Studio",
+    "retail-data-platform": "Retail Data Platform",
+    "procurement-ai-copilot": "Procurement AI Copilot",
+    "synthevia": "Synthévia",
   };
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let leaving = false;

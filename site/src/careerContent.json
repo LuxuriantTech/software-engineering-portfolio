@@ -1,55 +1,62 @@
 {
   "cv": {
-    "role": "Junior software developer | Python, backend, data science & applied AI",
+    "role": "Junior software developer | Backend and data",
     "location": "Brussels, Belgium",
-    "profile": "I build Python services and TypeScript tools to check API changes and trace AI answers to source documents. I use AI coding assistants for implementation and verify the results with tests and manual review.",
+    "profile": "I study computer science at OPIT and am looking for my first Python or TypeScript role. I define test cases, then review and test the code I write with AI coding assistants.",
     "projects": [
       {
-        "name": "Synthévia",
-        "url": "https://github.com/LuxuriantTech/software-engineering-portfolio/tree/main/projects/synthevia",
-        "meta": "Creator and project lead | Python, FastAPI, React, PostgreSQL, Redis",
-        "detail": "Created a market analysis and paper trading platform. Integrated a document assistant with citations and access controls."
+        "name": "API Contract Guard",
+        "url": "https://github.com/LuxuriantTech/api-contract-guard",
+        "meta": "TypeScript, Node.js, OpenAPI",
+        "detail": "I defined five checks for breaking changes between API versions. When an endpoint such as GET /orders is removed, the tool flags it in both JSON and HTML reports.",
+        "demoUrl": "https://ardianmehaj.dev/projects/api-contract-guard/",
+        "demoLabel": "Demo"
+      },
+      {
+        "name": "Retail Data Platform",
+        "url": "https://github.com/LuxuriantTech/retail-data-platform",
+        "meta": "Python, PostgreSQL, dbt",
+        "detail": "I simulated a failure after importing two of five synthetic retail data files locally. The import resumed with the three remaining files. Replaying the batch created no duplicate rows.",
+        "demoUrl": "https://luxuriant-retail.vercel.app/",
+        "demoLabel": "Dashboard"
       },
       {
         "name": "EvidenceDesk",
         "url": "https://github.com/LuxuriantTech/evidencedesk",
-        "meta": "Document review prototype | Python, FastAPI",
-        "detail": "Compared two versions on 28 synthetic questions. Citation precision rose from 20% to 40% while correct answers stayed at 2 of 18."
-      },
-      {
-        "name": "API Contract Guard",
-        "url": "https://github.com/LuxuriantTech/api-contract-guard",
-        "meta": "Developer tooling | TypeScript, Node.js, OpenAPI",
-        "detail": "Checked five types of breaking API changes in CLI and browser reports. All 102 automated tests passed."
+        "meta": "Python, FastAPI, PostgreSQL, pgvector",
+        "detail": "I compared two versions of a document assistant on 28 synthetic questions. The second cited fewer passages, raising citation precision from 20% to 40%. Both gave a correct answer with a matching citation on the same 2 of 18 answerable questions.",
+        "demoUrl": "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
+        "demoLabel": "Results"
       }
     ],
     "experience": [
       {
         "name": "Mehaj & Taing",
         "url": "https://mehajandtaing.me/",
-        "meta": "Co-founder | AI and automation for small businesses",
-        "detail": "Design workflows for small teams, identifying which steps can be automated and where a person should review the result."
+        "meta": "Co-founder | Small business consulting",
+        "detail": "I identify tasks to automate and checks to keep. In our fictional case study, I check whether the delivery date on a quote also appears on the work order."
       },
       {
         "name": "Volunteer tutor",
         "meta": "2020–present",
-        "detail": "Explain mathematics, science and business topics in steps adapted to the learner."
+        "detail": "I tutor students in mathematics and science, working at each student’s pace."
       }
     ],
     "education": [
       {
         "name": "OPIT (Open Institute of Technology) | BSc (Hons) Computer Science",
         "meta": "First year, online | September 2026–June 2029 (expected)",
-        "detail": "Provisional results in five courses (97.44% unweighted average). Programming 100%, Technical English 98.5%, Networks 98.33%, Computer Architectures 97.5%, ICT Fundamentals 92.86%."
+        "detail": "Provisional unweighted average of 97.44% across five courses."
       },
       {
         "name": "Institut Technique René Cartigny | CESS",
         "meta": "June 2025",
-        "detail": "Belgian upper-secondary diploma, polyvalent mechanics."
+        "detail": "Belgian secondary school diploma in general mechanics."
       }
     ],
-    "languages": "French: primary | Albanian: native | English: EF SET 77/100, C2 overall.",
-    "tools": "Python, SQL, TypeScript, FastAPI, React, PostgreSQL, pandas, scikit-learn, RAG, Git, Docker, pytest and GitHub Actions. Local Qwen experiments on a 12 GB RTX 4070 Ti, comparing memory use and response times."
+    "languages": "French (primary language), Albanian (native), English (EF SET 77/100, C2 overall).",
+    "tools": "Python, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
+    "availability": "Available for remote work from Belgium."
   },
   "letter": {
     "subject": "Open application | Junior software developer",
@@ -63,56 +70,63 @@
     "closing": "Thank you for your time,"
   },
   "cv_fr": {
-    "role": "Développeur junior | Python, backend, science des données et IA appliquée",
+    "role": "Développeur junior | Backend et données",
     "location": "Bruxelles, Belgique",
-    "profile": "Je développe des services Python et des outils TypeScript pour repérer les changements d’API et vérifier les sources des réponses d’une IA. J’utilise des assistants IA pour coder, puis je relis le code et teste les résultats.",
+    "profile": "Étudiant en informatique à l’OPIT, je cherche un premier poste en Python ou TypeScript. Je définis les cas de test, puis je relis et teste le code écrit avec des assistants IA.",
     "projects": [
       {
-        "name": "Synthévia",
-        "url": "https://github.com/LuxuriantTech/software-engineering-portfolio/tree/main/projects/synthevia",
-        "meta": "Créateur et responsable du projet | Python, FastAPI, React, PostgreSQL, Redis",
-        "detail": "Création d’une plateforme d’analyse de marché et de simulation boursière avec un assistant documentaire qui cite ses sources et vérifie les droits d’accès."
+        "name": "API Contract Guard",
+        "url": "https://github.com/LuxuriantTech/api-contract-guard",
+        "meta": "TypeScript, Node.js, OpenAPI",
+        "detail": "J’ai défini cinq contrôles de compatibilité entre versions d’une API. Quand une route comme GET /orders disparaît, l’outil le signale dans les rapports JSON et HTML.",
+        "demoUrl": "https://ardianmehaj.dev/projects/api-contract-guard/",
+        "demoLabel": "Démo"
+      },
+      {
+        "name": "Retail Data Platform",
+        "url": "https://github.com/LuxuriantTech/retail-data-platform",
+        "meta": "Python, PostgreSQL, dbt",
+        "detail": "J’ai simulé l’arrêt d’un import local après deux fichiers sur cinq. La reprise a traité les trois autres. Réimporter le lot de données commerciales synthétiques n’a créé aucun doublon.",
+        "demoUrl": "https://luxuriant-retail.vercel.app/",
+        "demoLabel": "Tableau de bord"
       },
       {
         "name": "EvidenceDesk",
         "url": "https://github.com/LuxuriantTech/evidencedesk",
-        "meta": "Prototype de revue documentaire | Python, FastAPI",
-        "detail": "Comparaison de deux versions sur 28 questions fictives. La précision des citations passe de 20 à 40 %. Le nombre de bonnes réponses reste à 2 sur 18."
-      },
-      {
-        "name": "API Contract Guard",
-        "url": "https://github.com/LuxuriantTech/api-contract-guard",
-        "meta": "Outil de développement | TypeScript, Node.js, OpenAPI",
-        "detail": "Vérification de cinq types de changements incompatibles dans une API. Les 102 tests automatisés ont réussi."
+        "meta": "Python, FastAPI, PostgreSQL, pgvector",
+        "detail": "J’ai comparé deux versions d’un assistant documentaire sur 28 questions fictives. La seconde cite moins de passages et la précision des citations passe de 20 % à 40 %. Sur les questions documentées, la part de réponses justes et bien sourcées reste à 2 sur 18.",
+        "demoUrl": "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
+        "demoLabel": "Résultats"
       }
     ],
     "experience": [
       {
         "name": "Mehaj & Taing",
         "url": "https://mehajandtaing.me/",
-        "meta": "Cofondateur | IA et automatisation pour les TPE et PME",
-        "detail": "Conception de processus pour petites équipes, en distinguant les étapes automatisables de celles qui demandent un contrôle humain."
+        "meta": "Cofondateur | Conseil aux petites entreprises",
+        "detail": "Je repère les étapes à automatiser et les contrôles à garder. Dans notre étude de cas fictive, je vérifie si la date de livraison du devis figure aussi sur le bon de travail."
       },
       {
         "name": "Tutorat bénévole",
         "meta": "2020–aujourd’hui",
-        "detail": "Explication de notions de mathématiques, sciences et gestion, au rythme de chaque élève."
+        "detail": "J’explique les mathématiques et les sciences au rythme de chaque élève."
       }
     ],
     "education": [
       {
         "name": "OPIT (Open Institute of Technology) | BSc (Hons) Computer Science",
         "meta": "Première année, en ligne | septembre 2026–juin 2029 (prévu)",
-        "detail": "Notes provisoires dans cinq cours (moyenne simple de 97,44 %). Programmation 100 %, anglais technique 98,5 %, réseaux 98,33 %, architecture 97,5 %, fondamentaux des TIC 92,86 %."
+        "detail": "Moyenne simple provisoire de 97,44 % sur cinq cours."
       },
       {
         "name": "Institut Technique René Cartigny | CESS",
         "meta": "Juin 2025",
-        "detail": "Certificat d’enseignement secondaire supérieur, option mécanicien polyvalent."
+        "detail": "Option mécanicien polyvalent."
       }
     ],
-    "languages": "Français : langue principale | Albanais : langue maternelle | Anglais : EF SET 77/100, C2 global.",
-    "tools": "Python, SQL, TypeScript, FastAPI, React, PostgreSQL, pandas, scikit-learn, RAG, Git, Docker, pytest et GitHub Actions. Tests de Qwen en local sur une RTX 4070 Ti de 12 Go pour mesurer la mémoire utilisée et le temps de réponse."
+    "languages": "Français (langue principale), albanais (langue maternelle), anglais (EF SET 77/100, C2 global).",
+    "tools": "Python, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
+    "availability": "Disponible en télétravail depuis la Belgique."
   },
   "certificates": [
     {
@@ -243,11 +257,7 @@
     }
   ],
   "cvCertificateIds": [
-    "ibm-ai-engineering",
-    "ibm-machine-learning",
-    "ibm-rag-agentic-ai",
     "ibm-data-science",
-    "ibm-data-analyst",
-    "google-ai"
+    "ibm-ai-engineering"
   ]
 }

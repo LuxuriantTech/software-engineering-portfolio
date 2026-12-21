@@ -20,7 +20,7 @@
 <a aria-current="page" href="./">PMR</a>
 <a href="../api-contract-guard/">ACG</a>
 <a href="../evidencedesk/">EvidenceDesk</a>
-<a href="../skill-studio/">Skill Studio</a>
+<a href="../">All projects</a>
 </nav>
 <nav class="profile-nav" aria-label="Ardian Mehaj profile">
 <a href="/">Portfolio</a><a href="/documents/Ardian_Mehaj_Public_CV_EN.pdf">CV (EN)</a><a href="/documents/Ardian_Mehaj_Public_CV_FR.pdf" lang="fr">CV (FR)</a><a href="mailto:mehajardian@gmail.com">Contact</a>
@@ -30,12 +30,26 @@
 <p class="eyebrow">PostgreSQL Migration Rehearsal · Database changes</p>
 <p class="quiet demo-disclosure">Current six-invoice CLI baseline · Prepared browser history · Fictional data</p>
 <h1>Change the data. Keep a route back.</h1>
-<p class="lede">Start with the current six-invoice local CLI rehearsal and its rollback. The browser below only explains prepared stages from an older record; it changes no database.</p>
+<p class="lede">Start with the current six-invoice local CLI rehearsal and its rollback. Compare invoices in the browser or step through an older recorded migration. Neither exercise changes a database.</p>
 <div class="actions" aria-label="PostgreSQL Migration Rehearsal actions">
 <a class="action primary" href="#current-baseline">Inspect current CLI</a>
 <a class="action" href="https://github.com/LuxuriantTech/postgres-migration-rehearsal/tree/59089570e877f0bdd3de83193e2b9aed740bed7a">Public source snapshot</a>
 <a class="action" href="mailto:mehajardian@gmail.com?subject=PostgreSQL%20Migration%20Rehearsal">Contact me</a>
 </div>
+<section class="panel demo spaced" id="compare-invoices">
+<h2>Can two wrong invoices add up to the right total?</h2>
+<p>Try a separate three-invoice exercise in your browser. The check compares IDs and amounts in cents. It runs locally without SQL and leaves the recorded rehearsal unchanged.</p>
+<div class="demo-controls"><label>After migration<select id="invoice-case">
+<option value="offset">Move 17 cents from B to A</option>
+<option value="duplicate">Use ID B twice and lose C</option>
+<option value="restored">Restore amounts (C, B, A)</option>
+</select></label></div>
+<p id="invoice-status" role="status"></p>
+<table class="invoices"><caption>Amounts in cents by invoice ID</caption>
+<thead><tr><th>ID</th><th>Before</th><th>After</th><th>Check</th></tr></thead>
+<tbody id="invoice-rows"></tbody></table>
+</section>
+<script type="module" src="./exercise.mjs"></script>
 <section class="panel" id="current-baseline"><h2>Current path: separate V2 CLI</h2><p>The runnable route is the opt-in <code>PMR-DEMO-20261022-v2</code> CLI. It rebuilds and checks a versioned image, runs six fictional invoices through migration, rollback, roll-forward and cleanup, then prints a JSON result. It leaves the historical browser image and Phase B record unchanged.</p><p><a href="#pmr-v2-run">Go to exact install and run commands</a> · <a href="https://github.com/LuxuriantTech/postgres-migration-rehearsal/blob/f765d10124a54a99e81bc37010751bc567f34860/runtime-baselines/demo-20261022-v2/README.md">V2 procedure</a> · <a href="https://github.com/LuxuriantTech/postgres-migration-rehearsal/blob/626072c0eac87f0b05c287c51f9cc5f150299c9e/runtime-baselines/demo-20261022-v2/rehearsal-result.json">recorded result</a> · <a href="https://github.com/LuxuriantTech/postgres-migration-rehearsal/blob/626072c0eac87f0b05c287c51f9cc5f150299c9e/runtime-baselines/demo-20261022-v2/provenance.json">runtime provenance</a>.</p><p>The local CLI was rerun from a clean WSL checkout at the linked commit: package provenance, image build and preflight passed; the six-row scenario returned <code>LOCAL_REHEARSAL_PASSED</code> with rollback complete and zero owned resources remaining.</p></section>
 <section class="demo" id="interactive-demo" aria-labelledby="pmr-demo-title">
 <div class="demo-head"><div><p class="eyebrow">Interactive prepared preview</p><h2 id="pmr-demo-title">Follow the five-stage rehearsal</h2></div><button class="action" type="button" id="pmr-reset">Reset preview</button></div>

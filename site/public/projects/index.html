@@ -20,7 +20,9 @@
 <a href="entity-resolution-workbench/">Entity</a>
 <a href="evidencedesk/">EvidenceDesk</a>
 <a href="postgres-migration-rehearsal/">PMR</a>
-<a href="skill-studio/">Skill Studio</a>
+<a href="retail-data-platform/">Retail</a>
+<a href="procurement-ai-copilot/">Procurement</a>
+<a href="synthevia/">Synthévia</a>
 </nav>
 <nav class="profile-nav" aria-label="Ardian Mehaj profile">
 <a href="/">Portfolio</a><a href="/documents/Ardian_Mehaj_Public_CV_EN.pdf">CV (EN)</a><a href="/documents/Ardian_Mehaj_Public_CV_FR.pdf" lang="fr">CV (FR)</a><a href="mailto:mehajardian@gmail.com">Contact</a>
@@ -30,34 +32,24 @@
 <p class="eyebrow">Ardian Mehaj · Project demos</p>
 <p class="quiet">Editable browser demos · prepared walkthroughs · local applications.</p>
 <h1>Choose a problem. Inspect the evidence.</h1>
-<p class="lede">Explore API changes, document answers, workflow decisions, record matching, database migrations and reusable skill instructions. All examples use fictional data. API Contract Guard and ToolCall Replay evaluate editable inputs. Entity Resolution calculates a simple pair score locally.</p>
+<p class="lede">Try a change, check the result and follow the code. All eight projects use fictional examples. The two CSV tools are in French.</p>
 <div class="actions" aria-label="Portfolio actions">
 <a class="action primary" href="#projects">Try a demo</a>
 <a class="action" href="https://github.com/LuxuriantTech">GitHub</a>
 <a class="action" href="mailto:mehajardian@gmail.com?subject=Portfolio%20projects">Contact me</a>
 </div>
 <div class="project-list" id="projects">
-<a href="api-contract-guard/">
-<strong>API Contract<br>Guard</strong>
-<span>Edit two contracts and compute a report for five defined change categories.</span>
-</a>
-<a href="toolcall-replay/">
-<strong>ToolCall<br>Replay</strong>
-<span>Edit rules and traces, then calculate why calls pass or fail without executing them.</span>
-</a>
-<a href="entity-resolution-workbench/">
-<strong>Entity<br>Resolution</strong>
-<span>Edit two fictional records and calculate their field similarities locally.</span>
-</a>
-<a href="evidencedesk/"><strong>Evidence<br>Desk</strong><span>Frozen v7 question, citation, failure and hypothesis.</span></a>
-<a href="postgres-migration-rehearsal/">
-<strong>PostgreSQL<br>Migration</strong>
-<span>Explore prepared historical stages; the separate local CLI rehearses six synthetic invoices and rollback.</span>
-</a>
-<a href="skill-studio/"><strong>Skill<br>Studio</strong><span>Edit a prepared instruction, inspect a text diff and export Markdown. No model rerun.</span></a>
+<a href="api-contract-guard/"><strong>API Contract Guard</strong><span>Compare a required parameter with an optional one. Inspect which change could break a client.</span></a>
+<a href="retail-data-platform/"><strong>Retail Data Platform</strong><span>Import a sales file, find a stockout and check which rows contributed to the margin. · FR</span></a>
+<a href="evidencedesk/"><strong>EvidenceDesk</strong><span>Inspect 28 saved cases. Find out why a better citation score left answer accuracy unchanged.</span></a>
+<a href="toolcall-replay/"><strong>ToolCall Replay</strong><span>Change one approval in a recorded sequence of events. See which checks fail.</span></a>
+<a href="entity-resolution-workbench/"><strong>Entity Resolution Workbench</strong><span>Compare product records and see how a single field affects the score.</span></a>
+<a href="postgres-migration-rehearsal/"><strong>PostgreSQL Migration Rehearsal</strong><span>Test how a migration can preserve a total and still change individual invoices.</span></a>
+<a href="procurement-ai-copilot/"><strong>Procurement AI Copilot</strong><span>Compare supplier offers, exclude a questionable match and check an invoice. · FR</span></a>
+<a href="synthevia/"><strong>Synthévia</strong><span>Inspect the fields a fictional workspace returns and see how the interface handles a missing record.</span></a>
 </div>
 <section class="notice">
-<strong>About these demos</strong>API Contract Guard computes a comparison from editable inputs. ToolCall Replay evaluates editable rules and JSONL traces. Entity Resolution calculates a simplified JavaScript pair score, separate from its Python matcher. EvidenceDesk and PMR explain prepared results. Skill Studio edits instructions and exports Markdown without running a model; its complete workshop remains private. <a href="/#work">The portfolio lists all ten projects.</a></section>
+<strong>About these demos</strong> API Contract Guard computes a comparison from editable inputs. ToolCall Replay evaluates editable rules and JSONL traces without executing tools. Entity Resolution uses a separate JavaScript score. EvidenceDesk displays recorded results. The database and workspace examples run in the browser without connecting to a server database. <a href="/#work">See project notes and source links.</a></section>
 </main>
 <footer class="site-foot">
 <p>Built with AI assistance. I frame the tasks and review the results with coding assistants while learning to write code independently. <a href="/#method">How I work</a> · <a href="mailto:mehajardian@gmail.com">Contact me</a></p>

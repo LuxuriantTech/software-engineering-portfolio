@@ -414,3 +414,19 @@ button.metric-grid:focus-visible { outline: 3px solid var(--focus); outline-offs
   .github-action { padding: 0; }
   .topic-filter button { font-size: .8rem; padding-inline: 10px; }
 }
+
+/* Each preview reflects a fixed, reproducible example in its linked demo. */
+.case-visual--retail {background:#133d34;color:#fffdf7}
+.retail-total {display:grid;gap:8px;margin:36px 0 22px;font-size:clamp(2rem,4.7vw,4.9rem);font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.retail-total small,.retail-key {font-size:.9rem;letter-spacing:0;font-weight:450}
+.retail-stripe {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.retail-stripe i {height:28px;background:#d9f493}
+.retail-stripe i:last-child {background:repeating-linear-gradient(120deg,#ff9678 0 5px,transparent 5px 8px);border:1px solid #ff9678}
+.retail-key,.score-row {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.retail-key {margin:10px 0 24px}
+.case-visual--evidence {background:#e8edff;color:#152151;border-top:5px solid var(--cobalt)}
+.score-question {margin:24px 0;font-size:clamp(1.45rem,2.4vw,2.45rem);line-height:1.04;font-weight:650;letter-spacing:-.04em;text-wrap:balance}
+.score-row {border-top:1px solid #abb5d5;font-size:.95rem;line-height:1.4;padding-block:12px}
+.score-row strong {color:#143eae;font-variant-numeric:tabular-nums;white-space:nowrap}
+.project-checks code {overflow-wrap:anywhere}
+@media(min-width:1050px){.demo-launchpad-links{grid-template-columns:repeat(4,minmax(0,1fr))}}

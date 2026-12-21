@@ -8,7 +8,9 @@ const projectPaths = new Set([
   "/projects/entity-resolution-workbench/",
   "/projects/evidencedesk/",
   "/projects/postgres-migration-rehearsal/",
-  "/projects/skill-studio/",
+  "/projects/retail-data-platform/",
+  "/projects/procurement-ai-copilot/",
+  "/projects/synthevia/",
   "/results/evidencedesk/",
   "/results/navigation/",
 ]);

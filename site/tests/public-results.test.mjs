@@ -79,7 +79,7 @@ test("Directory links keep their selected case and resolve scripts relative to t
   for (const configure of [indexes.configureServer, indexes.configurePreviewServer]) {
     let middleware;
     configure({ middlewares: { use(handler) { middleware = handler; } } });
-    for (const path of ["/projects", "/projects/evidencedesk", "/projects/skill-studio", "/results/evidencedesk", "/results/navigation"]) {
+    for (const path of ["/projects", "/projects/evidencedesk", "/projects/retail-data-platform", "/projects/procurement-ai-copilot", "/projects/synthevia", "/results/evidencedesk", "/results/navigation"]) {
       for (const query of ["", "?case=15", "?group=withheld&case=e4-a14", "?map=14&route=03&robot=explore&label=a%2Fb?c"]) {
         const response = {
           writeHead(status, headers) { this.status = status; this.headers = headers; },
@@ -91,7 +91,7 @@ test("Directory links keep their selected case and resolve scripts relative to t
         assert.equal(response.ended, true);
       }
     }
-    for (const url of ["/", "/results/navigation/engine.js", "/results/unknown", "//other.test", "/projects/skill-studio/guide.html"]) {
+    for (const url of ["/", "/results/navigation/engine.js", "/results/unknown", "//other.test", "/projects/retail-data-platform/sample.csv"]) {
       const request = { url };
       let calls = 0;
       middleware(request, {}, () => { calls++; });

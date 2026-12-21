@@ -19,12 +19,12 @@ import {
   projectFromHash,
 } from "../src/siteData.js";
 
-test("publishes thirteen bounded project stories", () => {
-  assert.equal(PROJECTS.length, 13);
-  assert.equal(new Set(PROJECTS.map(({ id }) => id)).size, 13);
-  assert.equal(new Set(PROJECTS.map(({ number }) => number)).size, 13);
+test("publishes eight bounded project stories", () => {
+  assert.equal(PROJECTS.length, 8);
+  assert.equal(new Set(PROJECTS.map(({ id }) => id)).size, 8);
+  assert.equal(new Set(PROJECTS.map(({ number }) => number)).size, 8);
   assert.equal(PROJECTS.filter(({ featured }) => featured).length, 3);
-  assert.deepEqual(PROJECTS.filter(({ featured }) => featured).sort((a, b) => a.number.localeCompare(b.number)).map(({ id }) => id), ["api-contract-guard", "toolcall-replay", "entity-resolution-workbench"]);
+  assert.deepEqual(PROJECTS.filter(({ featured }) => featured).sort((a, b) => a.number.localeCompare(b.number)).map(({ id }) => id), ["api-contract-guard", "retail-data-platform", "evidencedesk"]);
 
   for (const project of PROJECTS) {
     assert.match(project.number, /^(0[1-9]|1[0-3])$/);
@@ -49,7 +49,7 @@ test("gives every featured project a complete decision dossier", () => {
 test("uses dedicated public repositories for the featured projects", () => {
   for (const project of PROJECTS.filter(({ featured }) => featured)) {
     assert.equal(project.url, `https://github.com/LuxuriantTech/${project.id}`);
-    assert.equal(project.demoUrl, `/projects/${project.id}/`);
+    assert.equal(project.demoUrl.split("#")[0], `/projects/${project.id}/`);
     assert.ok(project.repositoryEvidenceUrl?.startsWith(project.url));
     assert.ok(project.repositorySourceUrl?.startsWith(project.url));
     assert.ok(project.repositoryTestUrl?.startsWith(project.url));
@@ -88,7 +88,7 @@ test("keeps API Contract Guard bounded and reproducible", () => {
   const project = PROJECTS.find(({ id }) => id === "api-contract-guard");
   const publicCopy = JSON.stringify(project);
 
-  assert.match(publicCopy, /102 local tests/);
+  assert.match(publicCopy, /GET \/orders/);
   assert.match(publicCopy, /five supported breaking-change categories/i);
   assert.match(publicCopy, /fail closed/i);
   assert.match(project.scope, /bounded compatibility checks/i);
@@ -101,9 +101,9 @@ test("keeps all secondary project limits visible", () => {
     .join(" ");
 
   assert.match(secondaryCopy, /Public React\/FastAPI\/SQLite sample · Private product separate/);
-  assert.match(secondaryCopy, /Current runtime unverified/);
-  assert.match(secondaryCopy, /Internal R&D · Synthetic research only/);
-  assert.match(secondaryCopy, /Paper-only · No profitability claim/);
+  assert.match(secondaryCopy, /synthetic data only/i);
+  assert.match(secondaryCopy, /fictional quotes/i);
+  assert.doesNotMatch(secondaryCopy, /Internal R&D|Paper-only|Current runtime unverified/);
 });
 
 test("distinguishes prepared walkthroughs from computed browser replay", () => {
@@ -203,7 +203,7 @@ test("keeps recruiter-ready contact and skill information", () => {
 });
 
 test("resolves known hashes and safely falls back", () => {
-  assert.equal(projectFromHash("#strategy-lab").id, "strategy-lab");
+  assert.equal(projectFromHash("#strategy-lab").id, "api-contract-guard");
   assert.equal(projectFromHash("#api-contract-guard").id, "api-contract-guard");
   assert.equal(projectFromHash("#unknown").id, "api-contract-guard");
   assert.equal(projectFromHash("").id, "api-contract-guard");
@@ -321,23 +321,49 @@ test("publishes three local, public-safe career documents", async () => {
     assert.doesNotMatch(publicCopy, pattern);
   }
 
-  assert.match(CV_CONTENT.profile, /AI coding assistants for implementation/i);
-  assert.deepEqual(CV_CONTENT.projects.map(({ name }) => name), ["Synthévia", "EvidenceDesk", "API Contract Guard"]);
+  assert.match(CV_CONTENT.profile, /AI coding assistants/i);
+  assert.match(CV_FR_CONTENT.profile, /assistants IA/i);
+  const projects = [
+    ["API Contract Guard", "api-contract-guard"],
+    ["Retail Data Platform", "retail-data-platform"],
+    ["EvidenceDesk", "evidencedesk"],
+  ];
   for (const cv of [CV_CONTENT, CV_FR_CONTENT]) {
-    for (const project of cv.projects) assert.match(project.url, /^https:\/\/github\.com\/LuxuriantTech\/[a-z-]+(?:\/tree\/main\/projects\/[a-z-]+)?$/);
+    assert.deepEqual(cv.projects.map(({ name, url }) => [name, url]), projects.map(
+      ([name, slug]) => [name, "https://github.com/LuxuriantTech/" + slug],
+    ));
+    assert.deepEqual(cv.projects.map(({ demoUrl }) => demoUrl), [
+      "https://ardianmehaj.dev/projects/api-contract-guard/",
+      "https://luxuriant-retail.vercel.app/",
+      "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
+    ]);
+    assert.ok(cv.projects.every(({ demoLabel }) => demoLabel.trim().length > 0));
+    assert.match(cv.availability, /Belgique|Belgium/);
+    const [contract, retail, evidence] = cv.projects;
+    assert.match(contract.detail, /GET \/orders/);
+    assert.match(contract.detail, /JSON/);
+    assert.match(retail.detail, /synthetic|synthétiques/);
+    assert.match(retail.detail, /duplicate|doublon/);
+    assert.match(evidence.detail, /28/);
+    assert.match(evidence.detail, /20 ?%.*40 ?%/);
+    assert.match(evidence.detail, /2 (?:of|sur|out of) 18/);
+    assert.match(evidence.detail, /correct answer with a matching citation|réponses justes et bien sourcées/);
+    assert.doesNotMatch(JSON.stringify(cv), /Synthévia|Qwen|RTX|\b10[23] (automated )?tests/i);
+    assert.equal(cv.experience[0].name, "Mehaj & Taing");
   }
   assert.match(JSON.stringify(CV_CONTENT.education[0]), /OPIT/);
   assert.match(CV_CONTENT.education[0].meta, /September 2026–June 2029 \(expected\)/);
   assert.match(CV_FR_CONTENT.education[0].meta, /septembre 2026–juin 2029 \(prévu\)/);
+  const originalGrades = [100, 98.5, 98.33, 97.5, 92.86];
+  const average = (originalGrades.reduce((sum, score) => sum + score, 0) / originalGrades.length).toFixed(2);
   for (const cv of [CV_CONTENT, CV_FR_CONTENT]) {
-    const scores = Array.from(cv.education[0].detail.matchAll(/([0-9]+(?:[.,][0-9]+)?) ?%/g), m => Number(m[1].replace(",", ".")));
-    const [mean, ...grades] = scores;
-    assert.deepEqual(grades, [100, 98.5, 98.33, 97.5, 92.86]);
-    assert.equal(mean, Number((grades.reduce((sum, n) => sum + n, 0) / grades.length).toFixed(2)));
-    assert.equal(cv.experience[0].name, "Mehaj & Taing");
+    const scores = Array.from(cv.education[0].detail.matchAll(/([0-9]+(?:[.,][0-9]+)?) ?%/g), m => m[1].replace(",", "."));
+    assert.deepEqual(scores, [average]);
   }
-  assert.match(CV_CONTENT.education[0].detail, /Provisional.*97\.44% unweighted average/);
-  assert.match(CV_FR_CONTENT.education[0].detail, /provisoires.*97,44 %/);
+  assert.match(CV_CONTENT.education[0].detail, /provisional/i);
+  assert.match(CV_CONTENT.education[0].detail, /unweighted.*five courses/i);
+  assert.match(CV_FR_CONTENT.education[0].detail, /provisoire/i);
+  assert.match(CV_FR_CONTENT.education[0].detail, /moyenne simple.*cinq cours/i);
   assert.doesNotMatch(JSON.stringify({ CV_CONTENT, CV_FR_CONTENT, LETTER_CONTENT }), /classes start|starting on 21 September|début des cours le 21 septembre/i);
   assert.match(JSON.stringify(CV_CONTENT.education), /CESS/);
   assert.match(JSON.stringify(CV_FR_CONTENT.education), /CESS/);

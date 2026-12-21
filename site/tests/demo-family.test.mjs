@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-const routes = ["api-contract-guard", "toolcall-replay", "entity-resolution-workbench", "evidencedesk", "postgres-migration-rehearsal", "skill-studio"];
+const routes = ["api-contract-guard", "toolcall-replay", "entity-resolution-workbench", "evidencedesk", "postgres-migration-rehearsal", "synthevia"];
 
 test("each public demo loads the shared family and its local font assets", async () => {
   const index=await readFile(new URL("../public/projects/index.html", import.meta.url),"utf8");
@@ -16,14 +16,16 @@ test("each public demo loads the shared family and its local font assets", async
   assert.equal(fonts.length, 3);
   for (const path of fonts) assert.ok((await stat(new URL(`../public${path}`, import.meta.url))).size > 10_000);
   const config = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-  const policy = config.headers.find(rule => rule.source === "/projects/skill-studio/(.*)").headers.find(header => header.key === "Content-Security-Policy").value;
-  assert.match(policy, /font-src 'self'/);
-  assert.match(policy, /connect-src 'none'/);
+  for (const slug of ["retail-data-platform", "procurement-ai-copilot"]) {
+    const policy = config.headers.find(rule => rule.source === "/projects/"+slug+"/(.*)").headers.find(header => header.key === "Content-Security-Policy").value;
+    assert.match(policy, /font-src 'self'/);
+    assert.match(policy, /connect-src 'none'/);
+  }
 });
 
-test("Skill Studio skip destinations can receive keyboard focus", async () => {
+test("Archived Skill Studio skip destinations can receive keyboard focus", async () => {
   for (const page of ["index", "guide", "evidence", "evaluation"]) {
-    const html = await readFile(new URL(`../public/projects/skill-studio/${page}.html`, import.meta.url), "utf8");
+    const html = await readFile(new URL(`../archive/skill-studio/${page}.html`, import.meta.url), "utf8");
     const skipTarget=html.match(/class="skip" href="#([^\"]+)"/)?.[1];
     const main=html.match(/<main\b[^>]*>/)?.[0];
     assert.ok(skipTarget && main);

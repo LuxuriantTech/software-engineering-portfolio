@@ -1,23 +1,22 @@
-# Ardian Mehaj: Software Engineering Portfolio
+# Ardian Mehaj · Software engineering portfolio
 
-I am a junior software developer based in Brussels. I work mainly with Python,
-FastAPI, TypeScript, React and PostgreSQL.
+I study computer science online at OPIT and live in Brussels, Belgium. I use Python and TypeScript to check how applications handle missing records, bad input and changes to an API.
 
-This repository brings together ten bounded project stories. Four local samples live here;
-five projects link to dedicated public repositories, including clean source snapshots for
-ToolCall Replay, Entity Resolution Workbench and PostgreSQL Migration Rehearsal. Examples use
-synthetic data and keep their limitations visible.
+[Portfolio](https://ardianmehaj.dev/) · [English CV](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_EN.pdf) · [CV français](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_FR.pdf)
 
-- [Browse the live portfolio](https://ardianmehaj.dev)
-- [Review the complete EvidenceDesk repository](https://github.com/LuxuriantTech/evidencedesk)
-- [Review API Contract Guard](https://github.com/LuxuriantTech/api-contract-guard)
-- [Review ToolCall Replay](https://github.com/LuxuriantTech/toolcall-replay)
-- [Review Entity Resolution Workbench](https://github.com/LuxuriantTech/entity-resolution-workbench)
-- [Run the full local verification](scripts/verify_all.sh)
+## Three projects from my CV
 
-The ToolCall, Entity and PostgreSQL repositories are clean public source snapshots
-with selected runtime tests, not complete copies of their private Git histories.
-Each repository declares its release scope.
+- [API Contract Guard](https://ardianmehaj.dev/projects/api-contract-guard/) compares OpenAPI contracts. Try removing an endpoint, then compare a required parameter with an optional one.
+- [Retail Data Platform](https://ardianmehaj.dev/projects/retail-data-platform/) checks a sales file in the browser. The [pipeline tests](https://github.com/LuxuriantTech/retail-data-platform) cover a separate import into PostgreSQL and recovery after an interruption.
+- [EvidenceDesk](https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation) lets you compare recorded answers and citations. Both versions failed the evaluation. Each produced two correct, supported answers on 18 answerable questions.
+
+## Five more browser exercises
+
+- [ToolCall Replay](https://ardianmehaj.dev/projects/toolcall-replay/) checks the effect of granting or denying approval in a simulated trace.
+- [Entity Resolution Workbench](https://ardianmehaj.dev/projects/entity-resolution-workbench/) compares two candidate records against one reference.
+- [PostgreSQL Migration Rehearsal](https://ardianmehaj.dev/projects/postgres-migration-rehearsal/) shows how incorrect invoices can have the correct total.
+- [Procurement AI Copilot](https://ardianmehaj.dev/projects/procurement-ai-copilot/) lets you exclude an offer and inspect the remaining options.
+- [Synthévia](https://ardianmehaj.dev/projects/synthevia/) checks saved workspace responses from a [local FastAPI sample](projects/synthevia/README.md).
 
 ## Education and certificates
 
@@ -33,72 +32,6 @@ development role. I completed the certificates below through Coursera.
 | [Google AI Professional Certificate](https://coursera.org/verify/professional-cert/OHRKXV88PT8R) | Google | 13 May 2026 |
 
 [Public CV in English](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_EN.pdf) · [Public CV in French](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_FR.pdf)
-
-## First three review paths
-
-1. [API Contract Guard browser comparison](site/public/projects/api-contract-guard/index.html): edit two contracts, then inspect the [five rule categories](https://github.com/LuxuriantTech/api-contract-guard/blob/6ee1e569bbe751748a96e52aa0eee86864f20d69/src/engine.ts), [focused tests](https://github.com/LuxuriantTech/api-contract-guard/blob/6ee1e569bbe751748a96e52aa0eee86864f20d69/tests/rules.test.ts) and `npm ci && npm run demo` in the public repository. An empty report is bounded to the supported checks.
-2. [ToolCall Replay browser demo](site/public/projects/toolcall-replay/index.html): evaluate editable synthetic JSONL traces against seven supported rule types and inspect the result. The browser runs a bounded JavaScript implementation; it executes no tools or models. The separate local Python evaluator is available in the [public source snapshot](https://github.com/LuxuriantTech/toolcall-replay), with [rule code](https://github.com/LuxuriantTech/toolcall-replay/blob/0c68b24f87992099c05249e27dc16f20d39c7c79/src/toolcall_replay/rules.py), [rule tests](https://github.com/LuxuriantTech/toolcall-replay/blob/0c68b24f87992099c05249e27dc16f20d39c7c79/tests/test_rules.py) and the repository's `uv sync --frozen; scripts/lab.sh start` quick start.
-3. [Entity Resolution browser comparison](site/public/projects/entity-resolution-workbench/index.html): edit two fictional product records and inspect the bounded JavaScript field scores and reasons. Its threshold only describes the pair score; the browser makes no MATCH, REVIEW or NO_MATCH decision. The separate [Python matcher](https://github.com/LuxuriantTech/entity-resolution-workbench/blob/adb88a9f8daff82809b2c061b52b85b70fa531b1/src/entity_resolution_workbench/matcher.py), [decision tests](https://github.com/LuxuriantTech/entity-resolution-workbench/blob/adb88a9f8daff82809b2c061b52b85b70fa531b1/tests/test_scoring_and_decisions.py) and local start command are available in the public repository.
-
-## Projects
-
-| Project | What is reviewable here | Status |
-|---|---|---|
-| [API Contract Guard](projects/api-contract-guard/README.md) | Dedicated TypeScript CLI repository: five bounded OpenAPI compatibility checks, local reference handling, deterministic JSON/HTML reports and a synthetic demo | Public repository; local-only tool with a defined subset, not a general compatibility verdict |
-| [ToolCall Replay](https://github.com/LuxuriantTech/toolcall-replay) | Browser evaluates editable synthetic JSONL traces against seven supported rule types; public source snapshot contains a separate local Python evaluator and selected tests | Bounded browser-side evaluation; no tools or models execute |
-| [Entity Resolution Workbench](https://github.com/LuxuriantTech/entity-resolution-workbench) | Browser calculates field scores for an editable fictional pair; public source snapshot contains the separate Python matcher, synthetic catalogues and selected tests | Bounded JavaScript pair score; no match class or probability |
-| [EvidenceDesk](projects/evidencedesk/README.md) | Full-source React/FastAPI prototype plus a public reader for the frozen before-and-after answers and sources | Experimental; E4 remains FAIL at 2/18 correct, with more abstention; historical v7 is `HONEST_NEGATIVE` |
-| [Synthevia](projects/synthevia/README.md) | React → local FastAPI → in-memory SQLite synthetic record, deterministic retrieval and focused frontend/backend tests | Private product is pre-launch; this edition is offline and not production-ready |
-| [Gargantua / GLXBot](projects/gargantua/README.md) | Asynchronous moderation logic, a rejected member action, a record type without a message-content field and a local API | Historically deployed; current runtime is unverified |
-| [PostgreSQL Migration Rehearsal](site/public/projects/postgres-migration-rehearsal/index.html) | Public source snapshot and a separate, current six-invoice CLI baseline; prepared browser stages | Frozen historical browser environment remains blocked by LOW02 |
-| [Synthevia Strategy Lab](projects/strategy-lab/README.md) | Benjamini–Hochberg p-value adjustment, a compact HAC check, one-use holdout, a declared fill/position sanity gate and deterministic LLM abstention | Internal R&D; synthetic examples only |
-| [MyTradingBot](projects/mytradingbot/README.md) | Additional paper-execution sample: live-mode rejection, absolute and configurable equity-relative notional limits and synthetic NO-GO qualification | Paper-only prototype; no live-readiness or profitability claim |
-| [Skill Studio](projects/skill-studio/README.md) | Static instruction editor, text diff, Markdown export and documented synthetic evaluation results; model execution remains private | In development; no systematic benefit from additional instructions demonstrated |
-
-The bundled samples keep their own README, decisions, limitations, source and tests.
-API Contract Guard also computes a bounded comparison from editable inputs in the browser.
-ToolCall Replay evaluates editable synthetic JSONL traces against seven supported rule
-types in the browser; its public repository has a separate local Python evaluator and
-selected tests. Entity Resolution calculates a descriptive field score for an editable
-synthetic pair in the browser, while migration still shows prepared historical stages.
-Both projects link to their separate public repositories with reviewable local source
-and tests.
-
-## Project Atlas navigator
-
-The [Project Atlas site](site/README.md) adds a single-page interface for
-moving between the project summaries. It uses the same bounded claims as these
-README files and links back to the reviewable source. It contains no form,
-analytics, private API call or runtime secret.
-
-```mermaid
-flowchart LR
-    P[Portfolio index] --> A[ACG browser computes five checks]
-    P --> T[ToolCall editable trace evaluation]
-    P --> R[Entity editable pair score]
-    P --> E[EvidenceDesk public evaluation]
-    P --> S[Synthevia public React API SQLite sample]
-    P --> G[Gargantua\nmoderation service sample]
-    P --> Q[PMR prepared browser and separate CLI]
-    P --> K[Skill Studio edit diff export]
-    P --> L[Strategy Lab\nresearch guard samples]
-    P --> B[MyTradingBot\nadditional paper-execution sample]
-
-    D[Synthetic local data] --> S
-    D --> E
-    D --> A
-    D --> T
-    D --> R
-    D --> G
-    D --> L
-    D --> B
-    D --> Q
-    D --> K
-
-    T --> TL[Public local evaluator]
-    R --> RL[Separate public Python matcher]
-    S -. separate .-> O[Private PostgreSQL product]
-```
 
 ## Verify the repository
 

@@ -8,7 +8,7 @@ export const DOCUMENTS = [
     eyebrow: "Public CV · English",
     title: "My projects, experience and studies.",
     summary:
-      "A one-page CV with my OPIT results, technical projects and selected certificates.",
+      "Three backend projects with links to the code, my experience and my computer science studies at OPIT.",
     pdfPath: "/documents/Ardian_Mehaj_Public_CV_EN.pdf",
     fileName: "Ardian_Mehaj_Public_CV_EN.pdf",
   },
@@ -18,7 +18,7 @@ export const DOCUMENTS = [
     index: "02",
     eyebrow: "CV public · Français",
     title: "Mes projets, mon parcours et mes études.",
-    summary: "Mes résultats à l’OPIT, mes projets techniques et une sélection de certificats en une page.",
+    summary: "Trois projets backend avec leur code, mon expérience et mes études d’informatique à l’OPIT.",
     pdfPath: "/documents/Ardian_Mehaj_Public_CV_FR.pdf",
     fileName: "Ardian_Mehaj_Public_CV_FR.pdf",
   },

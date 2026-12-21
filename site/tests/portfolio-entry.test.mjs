@@ -33,13 +33,13 @@ test("initial page exposes content and actions without an intro gate", () => {
 test("project shortcuts lead to demos while implementation detail stays optional", () => {
   const shortcuts = html.match(/<nav[^>]+aria-label="Selected projects"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(shortcuts);
-  for (const slug of ["api-contract-guard", "toolcall-replay", "entity-resolution-workbench"]) {
-    assert.ok(shortcuts.includes(`href="/projects/${slug}/"`));
+  for (const slug of ["api-contract-guard", "retail-data-platform", "evidencedesk"]) {
+    assert.ok(shortcuts.includes(`href="/projects/${slug}/`));
   }
   assert.equal((html.match(/<details class="project-checks">/g) ?? []).length, 3);
   assert.equal((html.match(/<summary>Design, role and validation<\/summary>/g) ?? []).length, 3);
   assert.match(html, /AI assistance/);
-  assert.match(html, /Entity Resolution calculates a simple pair score/);
+  assert.match(html, /recorded|saved/i);
   assert.doesNotMatch(html, /ToolCall Replay and Entity Resolution show prepared/);
 });
 

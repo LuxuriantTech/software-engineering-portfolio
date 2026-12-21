@@ -78,6 +78,89 @@ function renderCitations(doc, result) {
   return list;
 }
 
+// Derived from the 18 answerable rows of the two frozen E4 raw results.
+// Each position is an exact case ID, never a guess based on the displayed answer.
+export const recordedScores = {
+  "e4-a01": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a02": {
+    "baseline": "citation",
+    "candidate": "abstained"
+  },
+  "e4-a03": {
+    "baseline": "citation",
+    "candidate": "abstained"
+  },
+  "e4-a04": {
+    "baseline": "citation",
+    "candidate": "abstained"
+  },
+  "e4-a05": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a06": {
+    "baseline": "answer",
+    "candidate": "abstained"
+  },
+  "e4-a07": {
+    "baseline": "citation",
+    "candidate": "citation"
+  },
+  "e4-a08": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a09": {
+    "baseline": "supported",
+    "candidate": "supported"
+  },
+  "e4-a10": {
+    "baseline": "answer",
+    "candidate": "answer"
+  },
+  "e4-a11": {
+    "baseline": "citation",
+    "candidate": "citation"
+  },
+  "e4-a12": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a13": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a14": {
+    "baseline": "answer",
+    "candidate": "abstained"
+  },
+  "e4-a15": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a16": {
+    "baseline": "supported",
+    "candidate": "supported"
+  },
+  "e4-a17": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  },
+  "e4-a18": {
+    "baseline": "abstained",
+    "candidate": "abstained"
+  }
+};
+const scoreLabel = {
+  supported: 'Correct answer with a matching citation.',
+  citation: 'Answer text matched, but the citation did not support it.',
+  answer: 'The answer did not match the expected value.',
+  abstained: 'No answer was given although the documents contained one.',
+};
+
 export function renderEvaluation({ data, document: doc, elements, baseUrl = globalThis.location?.href ?? 'https://example.invalid/projects/evidencedesk/' }) {
   const { status, content, summary, metrics, selector, caseOutput, links, filter, count } = elements;
   content.hidden = true;
@@ -107,6 +190,8 @@ export function renderEvaluation({ data, document: doc, elements, baseUrl = glob
   const query = new URL(baseUrl).searchParams;
   const groups = new Map([
     ['all', () => true],
+    ['supported', item => e.id === 'E4' && recordedScores[item.id]?.baseline === 'supported' && recordedScores[item.id]?.candidate === 'supported'],
+    ['unsupported-citation', item => e.id === 'E4' && ['baseline', 'candidate'].some(side => recordedScores[item.id]?.[side] === 'citation')],
     ['answerable', item => item.kind === 'answerable'],
     ['uncertain', item => ['ambiguous', 'unanswerable'].includes(item.kind)],
     ['withheld', item => item.kind === 'answerable' &&
@@ -126,6 +211,8 @@ export function renderEvaluation({ data, document: doc, elements, baseUrl = glob
       const result = item[side];
       const panel = node(doc, 'article', undefined, 'panel');
       panel.append(node(doc, 'h3', title), node(doc, 'p', `Status: ${result.status}`, 'demo-status'), node(doc, 'p', result.answer));
+      const score = e.id === 'E4' && recordedScores[item.id]?.[side];
+      if (score) panel.append(node(doc, 'p', scoreLabel[score], 'score-note'));
       const sources = node(doc, 'section');
       sources.append(node(doc, 'h4', 'Cited passages'));
       sources.append(renderCitations(doc, result));

@@ -1,0 +1,1 @@
+export default "sku,produit,ventes,prix_eur,cout_eur,stock,seuil\nA-10,Carnet,10,4.50,2.90,0,3\nA-11,Classeur,6,3.20,3.60,12,3\nA-12,Stylo,24,1.50,0.90,5,5\nA-13,Pochette,12,2.00,1.00,7,2\nA-14,Règle,?,1.00,0.65,1,4\n";

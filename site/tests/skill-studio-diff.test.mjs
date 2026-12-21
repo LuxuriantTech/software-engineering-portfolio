@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-const diffSource = await readFile(new URL('../public/projects/skill-studio/line-diff.js', import.meta.url), 'utf8');
+const diffSource = await readFile(new URL('../archive/skill-studio/line-diff.js', import.meta.url), 'utf8');
 const diffContext = {};
 vm.runInNewContext(diffSource, diffContext);
 const createLineDiff = diffContext.SkillStudioLineDiff;
@@ -64,7 +64,7 @@ test('any edit withdraws the prepared response and reload restores the original 
   }
   const elements = Object.fromEntries(['#skill-editor', '#diff-output', '#correspondence', '.prepared-output', '#load-example', '#export-example'].map(key => [key, new Element()]));
   const ctx = { window: { SkillStudioLineDiff: createLineDiff, setTimeout() {} }, document: { querySelector: selector => elements[selector], createElement: () => new Element() }, Blob, URL: { createObjectURL: () => '', revokeObjectURL() {} } };
-  const source = await readFile(new URL('../public/projects/skill-studio/demo.js', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../archive/skill-studio/demo.js', import.meta.url), 'utf8');
   vm.runInNewContext(source, ctx);
   const prepared = elements['.prepared-output'];
   assert.equal(prepared.classes.has('invalid'), false);

@@ -138,3 +138,12 @@ test("pair shares operation and output budgets across baseline and candidate", (
   // Each report is below the 10,000-node output cap; their combined output exceeds it.
   assert.throws(() => evaluate(outputTrace, outputTrace, outputRules), /EVALUATION_OUTPUT_LIMIT_EXCEEDED: baseline and candidate/);
 });
+
+test("denying only the update approval isolates a single rule", () => {
+  const denied = DEFAULT_BASELINE.map(event =>
+    event.kind === "approval" ? { ...event, status: "denied" } : event);
+  const failures = evaluate(DEFAULT_BASELINE, denied).candidate.rules.filter(rule => rule.verdict === "FAIL");
+  assert.deepEqual(failures.map(rule => rule.rule_id), ["update-needs-approval"]);
+  assert.equal(failures[0].evidence.violations[0].reason, "approval_denied");
+  assert.equal(evaluate(DEFAULT_BASELINE, DEFAULT_BASELINE).candidate.verdict, "PASS");
+});

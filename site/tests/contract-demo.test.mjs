@@ -52,6 +52,7 @@ test('browser comparison matches the original engine on fresh documents', async 
       await t.test(name, () => parity(examplePair(name), 2, rule));
     }
     await t.test('no supported change', () => parity(examplePair('same'), 0));
+    await t.test('optional region preserves compatibility under the five rules', () => parity(examplePair('optional'), 0));
     await t.test('quick-start unsupported network reference has no report', async () => {
       const result = await parity(examplePair('unsupported'), 3);
       assert.equal(result.report, undefined);

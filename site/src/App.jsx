@@ -420,7 +420,6 @@ function CvDocument({ language = "en" }) {
         certificates: "Certificats",
         tools: "Compétences techniques",
         languages: "Langues et disponibilité",
-        availability: "Disponible immédiatement en télétravail depuis la Belgique.",
       }
     : {
         edition: "Public CV · 2026",
@@ -431,7 +430,6 @@ function CvDocument({ language = "en" }) {
         certificates: "Certificates",
         tools: "Technical skills",
         languages: "Languages and availability",
-        availability: "Available immediately for remote work from Belgium.",
       };
   return (
     <article className="document-page document-page--cv" id="document-panel" role="tabpanel" lang={language} aria-labelledby={language === "fr" ? "document-tab-cv-fr" : "document-tab-cv"}>
@@ -444,6 +442,7 @@ function CvDocument({ language = "en" }) {
         <address>
           <span>{cv.location}</span>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href="https://ardianmehaj.dev/">ardianmehaj.dev</a>
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">
             github.com/LuxuriantTech
           </a>
@@ -452,17 +451,6 @@ function CvDocument({ language = "en" }) {
           </a>
         </address>
       </header>
-
-      <section className="document-block">
-        <h3>{labels.education}</h3>
-        {cv.education.map((education) => (
-          <div className="document-compact-item" key={education.name}>
-            <h4>{education.name}</h4>
-            <p className="document-meta">{education.meta}</p>
-            <p>{education.detail}</p>
-          </div>
-        ))}
-      </section>
 
       <section className="document-block">
         <h3>{labels.profile}</h3>
@@ -474,12 +462,26 @@ function CvDocument({ language = "en" }) {
         <div className="document-projects">
           {cv.projects.map((project) => (
             <div key={project.name}>
-              <h4><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${language === "fr" ? "Voir le code public de" : "View public source for"} ${project.name}`}>{project.name} <ArrowRightIcon size={14} aria-hidden="true" /></a></h4>
+              <h4>{project.name}</h4>
               <p className="document-meta">{project.meta}</p>
               <p>{project.detail}</p>
+              <p>
+                <a href={project.url} target="_blank" rel="noopener noreferrer"
+                  aria-label={`${language === "fr" ? "Code source de" : "Source code for"} ${project.name}`}>
+                  {language === "fr" ? "Code source" : "Source code"}
+                </a>
+                {" · "}
+                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer"
+                  aria-label={`${project.demoLabel} · ${project.name}`}>{project.demoLabel}</a>
+              </p>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="document-block document-block--tools">
+        <h3>{labels.tools}</h3>
+        <p>{cv.tools}</p>
       </section>
 
       <section className="document-block document-block--columns">
@@ -487,7 +489,11 @@ function CvDocument({ language = "en" }) {
           <h3>{labels.experience}</h3>
           {cv.experience.map((experience) => (
             <div className="document-compact-item" key={experience.name}>
-              <h4>{experience.name}</h4>
+              <h4>
+                {experience.url
+                  ? <a href={experience.url} target="_blank" rel="noopener noreferrer">{experience.name}</a>
+                  : experience.name}
+              </h4>
               <p className="document-meta">{experience.meta}</p>
               <p>{experience.detail}</p>
             </div>
@@ -504,13 +510,20 @@ function CvDocument({ language = "en" }) {
         </div>
       </section>
 
-      <section className="document-block document-block--tools">
-        <h3>{labels.tools}</h3>
-        <p>{cv.tools}</p>
+      <section className="document-block">
+        <h3>{labels.education}</h3>
+        {cv.education.map((education) => (
+          <div className="document-compact-item" key={education.name}>
+            <h4>{education.name}</h4>
+            <p className="document-meta">{education.meta}</p>
+            <p>{education.detail}</p>
+          </div>
+        ))}
       </section>
+
       <section className="document-block">
         <h3>{labels.languages}</h3>
-        <p>{cv.languages} {labels.availability}</p>
+        <p>{cv.languages} {cv.availability}</p>
       </section>
     </article>
   );
@@ -798,24 +811,25 @@ function DocumentViewer({ activeDocumentId, originRect, lastTriggerRef, onSelect
 }
 
 function ProjectVisual({ project }) {
-  if (project.id === "toolcall-replay") {
+  if (project.id === "retail-data-platform") {
     return (
-      <a href={project.demoUrl} className="case-visual case-visual--toolcall" aria-label="Try ToolCall Replay with editable rules and traces">
-        <span className="case-visual__eyebrow">STARTING EXAMPLE / COMPUTED VERDICT</span>
-        <span className="trace-path"><span>01 / EXPORT</span><span>02 / LOOKUP</span><span>03 / UPDATE</span></span>
-        <span className="trace-verdict"><strong>FAIL</strong><span>Three rule violations<br />No tools executed</span></span>
-        <span className="case-visual__footer">Edit the trace and run the rules <ArrowRightIcon size={19} aria-hidden="true" /></span>
+      <a href={project.demoUrl} className="case-visual case-visual--retail">
+        <span className="case-visual__eyebrow">Sample sales file · 9 rows</span>
+        <span className="retail-total"><small>Sales from 8 valid rows</small>€5,006.10</span>
+        <span className="retail-stripe" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
+        <span className="retail-key"><span>8 included</span><span>1 rejected</span></span>
+        <span className="case-visual__footer">Find the rejected row <ArrowRightIcon size={19} aria-hidden="true" /></span>
       </a>
     );
   }
-
-  if (project.id === "entity-resolution-workbench") {
+  if (project.id === "evidencedesk") {
     return (
-      <a href={project.demoUrl} className="case-visual case-visual--entity" aria-label="Compare two editable fictional product records">
-        <span className="case-visual__eyebrow">EDITABLE PAIR / SYNTHETIC DATA</span>
-        <span className="record-pair"><span><small>CATALOGUE A</small><strong>Harbor Desk Lamp</strong><em>SKU / HBL8</em></span><span><small>CATALOGUE B</small><strong>Harbor Desk Lamp</strong><em>SKU / HBL9</em></span></span>
-        <span className="record-verdict"><strong>COMPARE</strong><span>One pair. Scores by field.</span></span>
-        <span className="case-visual__footer">Edit the fields and calculate their similarities <ArrowRightIcon size={19} aria-hidden="true" /></span>
+      <a href={project.demoUrl} className="case-visual case-visual--evidence">
+        <span className="case-visual__eyebrow">Recorded answers · EvidenceDesk E4</span>
+        <span className="score-question">Did better citations lead to more correct answers?</span>
+        <span className="score-row"><span>Citation precision</span><strong>20% → 40%</strong></span>
+        <span className="score-row"><span>Correct and supported</span><strong>2/18 → 2/18</strong></span>
+        <span className="case-visual__footer">Check the cited passages <ArrowRightIcon size={19} aria-hidden="true" /></span>
       </a>
     );
   }
@@ -823,7 +837,7 @@ function ProjectVisual({ project }) {
   return (
     <a href={project.demoUrl} className="contract-workflow" aria-label="Try API Contract Guard: compare a change to an API contract">
       <span className="section-label">One change. An existing client.</span>
-      <span className="contract-inputs"><span>Before<br /><strong>GET /invoices</strong><br />No query parameter</span><span>After<br /><strong>+ region</strong><br />Required parameter</span></span>
+      <span className="contract-inputs"><span>Before<br /><strong>GET /orders</strong><br />No query parameter</span><span>After<br /><strong>+ region</strong><br />Required parameter</span></span>
       <span className="contract-compare">Could an existing request break? <ArrowRightIcon size={22} aria-hidden="true" /></span>
       <span className="contract-outputs"><span>JSON report</span><span>HTML report</span></span>
       <span className="contract-footnote">Run the comparison and inspect the reported change.</span>
@@ -882,10 +896,10 @@ function Work() {
       <nav className="selected-project-nav page-grid" aria-label="Selected projects">
         {featuredProjects.map(project => <a key={project.id} href={project.demoUrl}><span>{project.number}</span>{project.name}<ArrowRightIcon size={18} aria-hidden="true" /></a>)}
       </nav>
-      <p className="demo-context page-grid">API Contract Guard and ToolCall Replay evaluate editable inputs. Entity Resolution calculates a simple pair score separately from its Python matcher. All examples use synthetic data.</p>
+      <p className="demo-context page-grid">Compare two API contracts, check a sales file and inspect the saved answers from a document assistant. All examples use synthetic data.</p>
       <div className="case-list page-grid">{featuredProjects.map((project) => <ProjectCase project={project} key={project.id} />)}</div>
       <nav className="demo-launchpad page-grid" aria-label="Try the engineering demos">
-        <div className="demo-launchpad-heading"><strong>All six demos</strong><a href="/projects/">Choose a demo <ArrowRightIcon size={16} aria-hidden="true" /></a></div>
+        <div className="demo-launchpad-heading"><strong>All eight demos</strong><a href="/projects/">Choose a demo <ArrowRightIcon size={16} aria-hidden="true" /></a></div>
         <div className="demo-launchpad-links">
           {browserProjects.map(project => <a key={project.id} href={project.demoUrl || project.url}><span>{project.name}</span><ArrowRightIcon size={18} aria-hidden="true" /></a>)}
         </div>
@@ -900,7 +914,7 @@ function Work() {
                 aria-controls="project-results" onClick={() => setTopic(label)}>{label}</button>
             ))}
           </div>
-          <p className="project-count" role="status">{visibleProjects.length} projects</p>
+          <p className="project-count" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</p>
         </div>
         <div className="index-list" id="project-results">
           {visibleProjects.map((project) => (
@@ -925,8 +939,8 @@ function Research() {
       <div className="study-layout page-grid">
         <div className="study-copy">
           <p className="section-label">Project evaluation · EvidenceDesk E4</p>
-          <h2 id="study-title">Both versions got the same 2 of 18 answers right</h2>
-          <p>E4 compares two versions of EvidenceDesk on 28 synthetic questions. The documents resolve 18. The other ten are ambiguous or lack enough evidence.</p>
+          <h2 id="study-title">Both versions supported the same 2 correct answers out of 18</h2>
+          <p>E4 compares two versions of EvidenceDesk on 28 synthetic questions. The documents resolve 18. A correct answer also needs a matching citation. The other ten are ambiguous or lack enough evidence.</p>
           <p>Neither version met the quality targets. The second version stopped answering <a href="/projects/evidencedesk/?group=withheld#follow-up-evaluation">five questions the documents could resolve</a>.</p>
           <div className="study-links">
             <a href="/projects/evidencedesk/#follow-up-evaluation">Inspect all 28 cases</a>

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 
-const page = await readFile(new URL('../public/projects/skill-studio/index.html', import.meta.url), 'utf8');
-const diffSource = await readFile(new URL('../public/projects/skill-studio/line-diff.js', import.meta.url), 'utf8');
-const demoSource = await readFile(new URL('../public/projects/skill-studio/demo.js', import.meta.url), 'utf8');
+const page = await readFile(new URL('../archive/skill-studio/index.html', import.meta.url), 'utf8');
+const diffSource = await readFile(new URL('../archive/skill-studio/line-diff.js', import.meta.url), 'utf8');
+const demoSource = await readFile(new URL('../archive/skill-studio/demo.js', import.meta.url), 'utf8');
 
 function createHarness({ failDiff = false, failUrl = false, failClick = false } = {}) {
   const calls = { blobs: [], timers: [], revoked: [], createdLinks: [] };

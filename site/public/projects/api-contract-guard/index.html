@@ -21,7 +21,7 @@
 <a href="../postgres-migration-rehearsal/">PMR</a>
 <a aria-current="page" href="./">API Contract Guard</a>
 <a href="../evidencedesk/">EvidenceDesk</a>
-<a href="../skill-studio/">Skill Studio</a>
+<a href="../">All projects</a>
 </nav>
 <nav class="profile-nav" aria-label="Ardian Mehaj profile">
 <a href="/">Portfolio</a><a href="/documents/Ardian_Mehaj_Public_CV_EN.pdf">CV (EN)</a><a href="/documents/Ardian_Mehaj_Public_CV_FR.pdf" lang="fr">CV (FR)</a><a href="mailto:mehajardian@gmail.com">Contact</a>
@@ -31,7 +31,7 @@
 <p class="eyebrow">API Contract Guard · Developer tooling</p>
 <p class="quiet demo-disclosure">Computed comparison · Editable examples · Runs in your browser</p>
 <h1>Would this API change break a client?</h1>
-<p class="lede">Compare two versions of an API contract and inspect the change that could break an existing integration. Try making a region parameter required.</p>
+<p class="lede">Compare two versions of an API contract and inspect the change that could break an existing integration. Compare the required and optional region examples. Only the required change prevents an existing client from omitting the parameter.</p>
 <div class="actions" aria-label="API Contract Guard actions">
 <a class="action primary" href="#interactive-demo">Try the demo</a>
 <a class="action" href="https://github.com/LuxuriantTech/api-contract-guard/tree/main">GitHub</a>
@@ -41,7 +41,7 @@
 <div class="demo-head"><div><p class="eyebrow">Run the real comparison rules</p><h2 id="contract-demo-title">Compare your two API contracts</h2></div><button class="action" type="button" id="contract-reset">Reset example</button></div>
 <p>Try three outcomes first: a supported breaking change, an unsupported reference, and unchanged contracts. Then edit the examples or paste two OpenAPI JSON/YAML documents. The TypeScript engine computes locally in a browser worker; your input is not uploaded or stored.</p>
 <p class="quiet">Two documents, up to 200 KB each. Internal references only; no file or network references, consumer manifests or disk operations. Five-second time limit. Use non-confidential samples.</p>
-<div class="demo-controls"><label for="contract-select">Starting example</label><select id="contract-select"><option value="parameter">1. Breaking: required region parameter added</option><option value="unsupported">2. Unsupported: network reference</option><option value="same">3. Unchanged: identical contracts</option><option value="removed">GET /orders removed</option><option value="response">Required response email removed</option><option value="request">Required request property added</option><option value="enum">Request enum value removed</option></select></div>
+<div class="demo-controls"><label for="contract-select">Starting example</label><select id="contract-select"><option value="parameter">1. Breaking: required region parameter added</option><option value="optional">Optional region parameter added</option><option value="unsupported">2. Unsupported: network reference</option><option value="same">3. Unchanged: identical contracts</option><option value="removed">GET /orders removed</option><option value="response">Required response email removed</option><option value="request">Required request property added</option><option value="enum">Request enum value removed</option></select></div>
 <div class="contract-editors"><label for="contract-baseline">Baseline contract<textarea id="contract-baseline" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="200000"></textarea></label><label for="contract-candidate">Candidate contract<textarea id="contract-candidate" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="200000"></textarea></label></div>
 <div class="actions"><button class="action primary" type="button" id="contract-run">Compare contracts</button><button class="action" type="button" id="contract-download" disabled>Download JSON report</button></div>
 <p id="contract-live" role="status" aria-live="polite"></p><div id="contract-output" class="demo-output"></div>

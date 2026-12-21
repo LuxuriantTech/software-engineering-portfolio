@@ -6,13 +6,9 @@ The home page opens with a short, skippable motion sequence on every full page l
 
 ## Reading order
 
-API Contract Guard, ToolCall Replay and Entity Resolution Workbench are the three primary examples. Each explains the user problem, an observable example, a design choice, the contribution with AI assistance and the current limitation. Decision code, focused tests and local commands are linked beside each case; technical scope remains accessible in native disclosure controls.
+The English and French CVs feature API Contract Guard, Retail Data Platform and EvidenceDesk. The project index links to eight demos. Retail and Procurement read files in the browser. EvidenceDesk displays recorded results, including the failed E4 evaluation.
 
-All thirteen projects remain accessible. API Contract Guard computes a bounded report from editable fictional contracts in the browser. ToolCall Replay evaluates editable synthetic JSONL traces against seven supported rule types in a bounded browser-side implementation; it executes no tools or models. Its public source snapshot contains a separate local Python evaluator and selected tests. Entity Resolution computes descriptive field scores for two editable fictional product records in a bounded JavaScript browser demo; it makes no match decision or probability claim. Its public source snapshot contains a separate Python matcher and selected tests. PMR has a separate six-invoice CLI baseline, while its browser page shows historical prepared stages. The other browser pages describe their runtime limits. Synthévia's public product demo is separate from its smaller React/FastAPI/SQLite code sample.
-
-EvidenceDesk's failed answer evaluation remains visible. Historical metrics have not been changed or rerun. PMR's separate CLI baseline does not resolve its historical browser reproducibility limits. MyTradingBot has no demonstrated profitability.
-
-Every demo and the collection link back to the author, the English and French CVs, and public contact. Preview images link to demos instead of raw image files.
+The PostgreSQL comparison uses three fictional invoices. The separate six-invoice CLI rehearsal and older browser report have their own results and limits. Synthévia checks saved workspace responses with the same validator as the offline React sample. Keep the two copies of validate.mjs in sync when changing the contract.
 
 ## Career content
 

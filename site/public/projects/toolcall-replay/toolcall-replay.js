@@ -136,3 +136,14 @@ byId("toolcall-reset").addEventListener("click", () => {
   rulesInput.focus();
 });
 run();
+
+for (const status of ["denied", "granted"]) {
+  byId(status + "-example")?.addEventListener("click", () => {
+    rulesInput.value = formatRules(DEFAULT_RULES);
+    baselineInput.value = formatTrace(DEFAULT_BASELINE);
+    candidateInput.value = formatTrace(DEFAULT_BASELINE.map(event =>
+      event.kind === "approval" ? { ...event, status } : event));
+    byId("event-filter").value = "";
+    run();
+  });
+}

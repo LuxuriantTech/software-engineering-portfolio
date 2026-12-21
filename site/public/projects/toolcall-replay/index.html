@@ -20,7 +20,7 @@
 <a href="../postgres-migration-rehearsal/">PMR</a>
 <a href="../api-contract-guard/">ACG</a>
 <a href="../evidencedesk/">EvidenceDesk</a>
-<a href="../skill-studio/">Skill Studio</a>
+<a href="../">All projects</a>
 </nav>
 <nav class="profile-nav" aria-label="Ardian Mehaj profile">
 <a href="/">Portfolio</a><a href="/documents/Ardian_Mehaj_Public_CV_EN.pdf">CV (EN)</a><a href="/documents/Ardian_Mehaj_Public_CV_FR.pdf" lang="fr">CV (FR)</a><a href="mailto:mehajardian@gmail.com">Contact</a>
@@ -46,6 +46,9 @@
 </div>
 <p id="input-limits" class="quiet">Limits: 1 MB per trace, 2,000 events, 50,000 JSON nodes, 64 rules, 1,000,000 evaluation operations. Numeric values must be exact integers within JavaScript’s safe range; decimals and exponent notation are rejected.</p>
 <div class="actions"><button class="action primary" type="button" id="toolcall-run">Run evaluation</button></div>
+<details class="panel spaced"><summary>Isolate a single approval decision</summary>
+<p>Load two copies of the passing example and change only the approval status in the candidate. This replaces the current inputs and runs the seven checks locally.</p>
+<div class="actions"><button type="button" class="action" id="denied-example">Replay a denial</button><button type="button" class="action" id="granted-example">Replay a grant</button></div></details>
 <label class="toolcall-filter">Filter trace events<input id="event-filter" type="search" placeholder="for example: request.update"></label>
 <p id="tool-live" class="toolcall-state" role="status" aria-live="polite">Run evaluation to calculate both results.</p>
 <div id="tool-error" class="toolcall-error" role="alert" hidden></div>

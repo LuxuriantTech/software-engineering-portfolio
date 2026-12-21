@@ -10,9 +10,9 @@ test("certificate selection resolves its own tab group while retaining the three
   ]);
   assert.equal(new Set([...DOCUMENTS,...CERTIFICATE_DOCUMENTS].map(({id}) => id)).size,12);
   assert.deepEqual(CV_CERTIFICATES.map(({id}) => id), [
-    "ibm-ai-engineering", "ibm-machine-learning", "ibm-rag-agentic-ai", "ibm-data-science",
-    "ibm-data-analyst", "google-ai",
+    "ibm-data-science", "ibm-ai-engineering",
   ]);
+  assert.equal(CERTIFICATE_DOCUMENTS.length, 9);
   for(const certificate of CERTIFICATE_DOCUMENTS) {
     assert.equal(documentFamily(certificate.id),"certificate");
     assert.equal(documentById(certificate.id),certificate);

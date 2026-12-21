@@ -1,3 +1,4 @@
+import { isWorkspace } from "./validate.mjs";
 import { useEffect, useState } from "react";
 
 export type WorkspaceSummary = {
@@ -17,7 +18,8 @@ export async function fetchWorkspace(): Promise<WorkspaceSummary | null> {
   try {
     const response = await fetch("/api/workspaces/demo-workspace-01");
     if (!response.ok) return null;
-    return (await response.json()) as WorkspaceSummary;
+    const body: unknown = await response.json();
+    return isWorkspace(body) ? body : null;
   } catch {
     return null;
   }

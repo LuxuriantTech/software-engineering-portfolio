@@ -113,8 +113,23 @@ export function mountEntityWorkbench(document) {
   const errorPanel = document.getElementById("entity-error");
   const live = document.getElementById("entity-live");
   let hasAttempted = false;
+  const rank = document.getElementById("rank-result");
+  document.getElementById("rank-offers")?.addEventListener("click", () => {
+    try {
+      const threshold = document.getElementById("entity-threshold").value;
+      const left = readRecord(document, "a");
+      const [b, c] = ["b", "c"].map(key =>
+        calculatePair(left, readRecord(document, key), threshold).score.toFixed(3));
+      const leading = b === c ? "Tied at the displayed precision." :
+        (Number(b) > Number(c) ? "B" : "C") + " scores higher.";
+      rank.textContent = "A and B · " + b + " / A and C · " + c + ". " + leading + " Review both records before deciding.";
+    } catch (error) {
+      rank.textContent = "Cannot compare. Check all three records and the threshold. " + error.message;
+    }
+  });
 
   const markStale = () => {
+    if (rank) rank.textContent = "";
     results.hidden = true;
     document.getElementById("entity-output").replaceChildren();
     errorPanel.hidden = true;
@@ -148,6 +163,7 @@ export function mountEntityWorkbench(document) {
   });
 
   reset.addEventListener("click", () => {
+    if (rank) { form.reset(); rank.textContent = ""; }
     for (const [side, record] of Object.entries(DEFAULT_RECORDS)) {
       const prefix = side === "left" ? "a" : "b";
       for (const field of ["name", "brand", "sku", "price"]) {

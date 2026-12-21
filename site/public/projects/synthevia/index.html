@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthévia · Workspace responses</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../demo-family.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/project-transition.css">
+<script src="/project-transition.js" defer></script>
+</head>
+<body class="sheet" data-demo="synthevia">
+<a class="skip" href="#main">Skip to the workspace</a>
+<header class="site-head">
+<a class="author-link" href="/"><strong>Ardian Mehaj</strong><span>Back to portfolio ↗</span></a>
+<nav aria-label="Project navigation">
+<a href="../toolcall-replay/">ToolCall</a>
+<a href="../entity-resolution-workbench/">Entity</a>
+<a aria-current="page" href="./">Synthévia</a>
+<a href="../api-contract-guard/">ACG</a>
+<a href="../evidencedesk/">EvidenceDesk</a>
+<a href="../">All projects</a>
+</nav>
+<nav class="profile-nav" aria-label="Ardian Mehaj profile">
+<a href="/">Portfolio</a><a href="/documents/Ardian_Mehaj_Public_CV_EN.pdf">CV (EN)</a><a href="/documents/Ardian_Mehaj_Public_CV_FR.pdf" lang="fr">CV (FR)</a><a href="mailto:mehajardian@gmail.com">Contact</a>
+</nav>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<p class="eyebrow">Synthévia · React and FastAPI</p>
+<h1>Can the workspace open?</h1>
+<p class="lede">Try two responses saved from the local API and one deliberately damaged example. The browser checks the same fields as the React app before displaying an account. All data is fictional.</p>
+<section class="panel demo spaced">
+<h2>Inspect a response</h2>
+<div class="demo-controls">
+<label>Saved example<select id="workspace-case">
+<option value="found">Known workspace</option>
+<option value="missing">Missing workspace</option>
+<option value="malformed">Invalid document count</option>
+</select></label>
+</div>
+<div class="demo-output" aria-live="polite" aria-atomic="true">
+<h3 id="workspace-state"></h3><p id="workspace-message"></p>
+</div>
+<h3 id="workspace-http"></h3><pre><code id="workspace-record"></code></pre>
+</section>
+<section class="panel spaced"><h2>Why check a successful response?</h2>
+<p>A server can return HTTP 200 with a negative document count. The client clears the account view if the record is missing or invalid. Change the example to see which fields are safe to display.</p>
+<p>The sample uses SQLite in memory and simulated activity. This page makes no API calls.</p>
+<a href="https://github.com/LuxuriantTech/software-engineering-portfolio/tree/main/projects/synthevia">Run the React and FastAPI sample</a>
+</section>
+</main>
+<script type="module" src="./workspace.mjs"></script>
+</body></html>

@@ -211,3 +211,26 @@ test('the frozen E4 cases, scores and provenance match the original public recor
   const digest = createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex');
   assert.equal(digest, '1fcbb4459c41b3fcea9a895d218cdfe9a55e4723ff36e06b87010d3a2263da77');
 });
+
+test('recorded E4 filters separate supported answers and answers with citation failures', async () => {
+  const data = JSON.parse(await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url), 'utf8'));
+  const { document, elements } = harness();
+  elements.filter = new FakeElement('select');
+  const baseUrl = 'https://portfolio.test/projects/evidencedesk/?group=supported';
+  assert.equal(renderEvaluation({ data, document, elements, baseUrl }), true);
+  assert.deepEqual(elements.selector.children.map(option => option.value), ['e4-a09', 'e4-a16']);
+  assert.equal(elements.caseOutput.textContent.match(/Correct answer with a matching citation/g).length, 2);
+  elements.filter.value = 'unsupported-citation';
+  elements.filter.listeners.change();
+  assert.deepEqual(elements.selector.children.map(option => option.value),
+    ['e4-a02', 'e4-a03', 'e4-a04', 'e4-a07', 'e4-a11']);
+  assert.match(elements.caseOutput.textContent, /citation did not support/);
+});
+
+test('the first screen identifies the recorded reader before inviting a comparison', async () => {
+  const page = await readFile(new URL('../public/projects/evidencedesk/index.html', import.meta.url), 'utf8');
+  const lead = page.split('Compare recorded answers')[0];
+  assert.ok(lead.length < page.length);
+  assert.match(lead, /Interactive reader · Fictional data · Recorded E4 results/);
+  assert.doesNotMatch(lead, /Full tool runs locally/i);
+});

@@ -55,3 +55,19 @@ describe("App", () => {
     await expect(fetchWorkspace()).resolves.toBeNull();
   });
 });
+
+describe("workspace response validation", () => {
+  it.each([null, {}, { ...demoWorkspace, id: "another" },
+    { ...demoWorkspace, document_count: -1 }, { ...demoWorkspace, document_count: 0.1 },
+    { ...demoWorkspace, name: " " }, { ...demoWorkspace, financial_activity: "live" }])
+    ("rejects an invalid successful response %j", async (body) => {
+      vi.stubGlobal("fetch", async () => ({ ok: true, json: async () => body }));
+      await expect(fetchWorkspace()).resolves.toBeNull();
+    });
+
+  it("accepts a known workspace with no documents", async () => {
+    const body = { ...demoWorkspace, document_count: 0 };
+    vi.stubGlobal("fetch", async () => ({ ok: true, json: async () => body }));
+    await expect(fetchWorkspace()).resolves.toEqual(body);
+  });
+});

@@ -25,3 +25,13 @@ test("eight live project destinations, with the CV selection first in both langu
     if (/\.(?:html|css|m?js)$/.test(name)) assert.doesNotMatch(await readFile(new URL(name,dir),"utf8"),retired);
   }
 });
+
+test("the retired directory and its nested pages both lead to the index", async () => {
+  const { redirects, trailingSlash } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.equal(trailingSlash, true);
+  for (const suffix of ["/", "/:path*"]) {
+    const route = redirects.find(rule => rule.source === "/projects/skill-studio" + suffix);
+    assert.equal(route?.destination, "/projects/");
+    assert.equal(route.permanent, false);
+  }
+});

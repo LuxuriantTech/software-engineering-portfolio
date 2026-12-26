@@ -1,13 +1,19 @@
 {
   "repository": "https://github.com/LuxuriantTech/api-contract-guard",
-  "commit": "6ee1e569bbe751748a96e52aa0eee86864f20d69",
+  "commit": "d98d397a5fbc99eca7c095f142256a0ab464f3df",
   "files": {
-    "context.ts": "cca5de5d7929531ec2db1dae15b16aa4b81d03e053a1959bf29642d974e511d7",
+    "context.ts": "8b5433a8bb5050e1739bf621fed38bf0e1496b312216ed6551db8f9c062e9431",
     "documents.ts": "d0fa687ef986ad0cf6be85ce4a899ccaa49e860757fa2bd34ba561eb5d04541f",
-    "engine.ts": "1f045079449efdecd9e14af16b65e949b0920f848ff88b34d7bd4f334abcc948",
+    "engine.ts": "39797fe1c719a24995a6f955087e68f2f5c244cc02e6e9e693d2bb16c71ce3db",
     "files.ts": "84efa0a00659a0edc704d87a8c45fa5f528fff2909598eff19e7f02bd44163ba",
     "model.ts": "5bb845dbbc5fdcf03acc266a6fded528510d89413c784ebeaaf4410420a18edf",
     "report.ts": "2bf89b08ac6995111633758eb0da5dc23da3bf6a0e705fbaab88268d32a996de",
     "resolver.ts": "7242591f387c2d2323faa525454c8c911b0654557a61ce934966e77bc0e35d8b"
+  },
+  "adaptations": {
+    "engine.ts": {
+      "base_sha256": "bd559995247ec546ea4008d234de1bcec0fb1fe1084bf1defb4f6d9cb755c381",
+      "change": "Apply access flags only on schema properties, validate hidden descendants and reject contradictory flags."
+    }
   }
 }

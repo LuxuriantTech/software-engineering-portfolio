@@ -593,4 +593,4 @@ footer.wrap {
 
 td button{min-height:44px;padding:.5rem .75rem} .scroll{max-width:100%}
 .field :is(select,input) { width:100%; min-width:0; max-width:100% }
-.form .field { overflow:clip; overflow-clip-margin:6px }
+.field:has(select) { padding:6px; margin:-6px; overflow:clip }

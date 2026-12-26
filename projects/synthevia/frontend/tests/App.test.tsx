@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { App, fetchWorkspace, type WorkspaceSummary } from "../src/App";
@@ -70,4 +70,17 @@ describe("workspace response validation", () => {
     vi.stubGlobal("fetch", async () => ({ ok: true, json: async () => body }));
     await expect(fetchWorkspace()).resolves.toEqual(body);
   });
+});
+
+it("clears a previous workspace on reload and recovers after a rejection", async () => {
+  const { rerender } = render(<App loadWorkspace={async () => demoWorkspace} />);
+  expect(await screen.findByText(demoWorkspace.name)).toBeInTheDocument();
+
+  const load = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue(demoWorkspace);
+  rerender(<App loadWorkspace={load} />);
+  expect(screen.queryByText(demoWorkspace.name)).not.toBeInTheDocument();
+  expect(await screen.findByText("Local API unavailable")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  expect(await screen.findByText(demoWorkspace.name)).toBeInTheDocument();
+  expect(load).toHaveBeenCalledTimes(2);
 });

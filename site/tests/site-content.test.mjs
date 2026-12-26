@@ -334,7 +334,7 @@ test("publishes three local, public-safe career documents", async () => {
     ));
     assert.deepEqual(cv.projects.map(({ demoUrl }) => demoUrl), [
       "https://ardianmehaj.dev/projects/api-contract-guard/",
-      "https://luxuriant-retail.vercel.app/",
+      "https://ardianmehaj.dev/projects/retail-data-platform/",
       "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
     ]);
     assert.ok(cv.projects.every(({ demoLabel }) => demoLabel.trim().length > 0));

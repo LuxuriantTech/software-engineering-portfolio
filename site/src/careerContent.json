@@ -17,7 +17,7 @@
         "url": "https://github.com/LuxuriantTech/retail-data-platform",
         "meta": "Python, PostgreSQL, dbt",
         "detail": "I simulated a failure after importing two of five synthetic retail data files locally. The import resumed with the three remaining files. Replaying the batch created no duplicate rows.",
-        "demoUrl": "https://luxuriant-retail.vercel.app/",
+        "demoUrl": "https://ardianmehaj.dev/projects/retail-data-platform/",
         "demoLabel": "Dashboard"
       },
       {
@@ -87,7 +87,7 @@
         "url": "https://github.com/LuxuriantTech/retail-data-platform",
         "meta": "Python, PostgreSQL, dbt",
         "detail": "J’ai simulé l’arrêt d’un import local après deux fichiers sur cinq. La reprise a traité les trois autres. Réimporter le lot de données commerciales synthétiques n’a créé aucun doublon.",
-        "demoUrl": "https://luxuriant-retail.vercel.app/",
+        "demoUrl": "https://ardianmehaj.dev/projects/retail-data-platform/",
         "demoLabel": "Tableau de bord"
       },
       {

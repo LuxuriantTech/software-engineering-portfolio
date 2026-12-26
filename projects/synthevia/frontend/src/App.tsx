@@ -31,18 +31,27 @@ export function App({ loadWorkspace = fetchWorkspace }: AppProps) {
     "loading",
   );
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let active = true;
-    loadWorkspace()
-      .then((result) => {
+    setWorkspace(null);
+    setLoadStatus("loading");
+    async function refresh() {
+      try {
+        const result = await loadWorkspace();
         if (!active) return;
         setWorkspace(result);
         setLoadStatus(result === null ? "unavailable" : "loaded");
-      });
+      } catch {
+        if (active) setLoadStatus("unavailable");
+      }
+    }
+    void refresh();
     return () => {
       active = false;
     };
-  }, [loadWorkspace]);
+  }, [loadWorkspace, attempt]);
 
   return (
     <main className="shell">
@@ -73,6 +82,9 @@ export function App({ loadWorkspace = fetchWorkspace }: AppProps) {
               ? "Local API unavailable"
               : (workspace?.name ?? "Loading synthetic data")}
           </h2>
+          {loadStatus === "unavailable" && (
+            <button type="button" onClick={() => setAttempt((n) => n + 1)}>Retry</button>
+          )}
           <p>
             {workspace === null
               ? "No account data loaded"

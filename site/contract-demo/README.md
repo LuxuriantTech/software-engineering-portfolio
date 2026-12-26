@@ -1,8 +1,10 @@
 # Editable API Contract Guard demonstration
 
-The portfolio runs the actual comparison engine, pinned to upstream commit
-`6ee1e569bbe751748a96e52aa0eee86864f20d69`. The seven TypeScript files in
-`vendor/` are unmodified; `upstream.json` records their SHA-256 hashes.
+The portfolio runs the comparison engine from upstream commit
+`d98d397a5fbc99eca7c095f142256a0ab464f3df`. Six files are identical to this revision.
+The bundled `engine.ts` also applies property visibility to nested comparisons,
+checks hidden descendants for unsupported input and rejects contradictory flags.
+`upstream.json` lists the original engine hash and all seven bundled hashes.
 
 The build substitutes two browser-specific I/O adapters:
 
@@ -13,7 +15,7 @@ The build substitutes two browser-specific I/O adapters:
   It adapts the synchronous hash interface required by the upstream parser.
 
 Comparison, schema validation, warnings, report construction, supported rules
-and internal-reference resolution are upstream code. YAML uses the upstream
+and internal-reference resolution run in the bundled TypeScript engine. YAML uses the upstream
 version, 2.9.0. No server, model, API key or remote inference is involved.
 
 Each click creates an isolated worker, limited by the UI to five seconds and

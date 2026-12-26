@@ -234,3 +234,16 @@ test('the first screen identifies the recorded reader before inviting a comparis
   assert.match(lead, /Interactive reader · Fictional data · Recorded E4 results/);
   assert.doesNotMatch(lead, /Full tool runs locally/i);
 });
+
+test('the published reader checks the actual file before displaying its recorded scores', async () => {
+  const file = await readFile(new URL('../public/projects/evidencedesk/evaluation-followup.json', import.meta.url));
+  const { document, elements } = harness();
+  let integrity;
+  const fetchImpl = async (_, options) => {
+    integrity = options.integrity;
+    return { ok: true, json: async () => JSON.parse(file) };
+  };
+  assert.equal(await loadRecordedEvaluation({ document, fetchImpl }), true);
+  assert.equal(integrity, 'sha256-' + createHash('sha256').update(file).digest('base64'));
+  assert.equal(elements.selector.children.length, 28);
+});

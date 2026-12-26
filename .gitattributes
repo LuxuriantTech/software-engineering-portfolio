@@ -1,1 +1,3 @@
 site/contract-demo/vendor/*.ts text eol=lf
+site/public/projects/evidencedesk/evaluation-followup.json text eol=lf
+site/public/documents/*.pdf binary

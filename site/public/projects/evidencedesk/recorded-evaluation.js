@@ -284,7 +284,12 @@ export async function loadRecordedEvaluation({ fetchImpl = globalThis.fetch, doc
     filter: doc.querySelector('#follow-up-filter'), count: doc.querySelector('#follow-up-count'),
   };
   try {
-    const response = await fetchImpl('./evaluation-followup.json', { cache: 'no-store' });
+    // The score labels belong to one public snapshot. Reject a stale or edited
+    // file even when its structure and group sizes still look plausible.
+    const response = await fetchImpl('./evaluation-followup.json', {
+      cache: 'no-store',
+      integrity: 'sha256-H8u0RZxBs/zqmoldIYzf6aVeRyP/NuBrhwENOiJj2nc=',
+    });
     if (!response.ok) throw new Error('missing');
     const data = await response.json();
     return renderEvaluation({
@@ -298,4 +303,17 @@ export async function loadRecordedEvaluation({ fetchImpl = globalThis.fetch, doc
   }
 }
 
-if (typeof document !== 'undefined') loadRecordedEvaluation();
+if (typeof document !== 'undefined') {
+  const retry = document.querySelector('#follow-up-retry');
+  async function load() {
+    const fromRetry = document.activeElement === retry;
+    retry.disabled = true;
+    const loaded = await loadRecordedEvaluation();
+    const restoreFocus = fromRetry && (document.activeElement === document.body || document.activeElement === retry);
+    retry.hidden = loaded;
+    retry.disabled = false;
+    if (loaded && restoreFocus) document.querySelector('#follow-up-filter').focus();
+  }
+  retry.addEventListener('click', load);
+  load();
+}

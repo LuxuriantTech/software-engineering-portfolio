@@ -51,3 +51,15 @@ test("only the same format and variant are eligible for the quote comparison", (
   assert.deepEqual(eligible.map(row => row.id), ["b1"]);
   assert.equal(invoice(eligible[0], "12", "54,00"), 360);
 });
+
+import recoveryReport from "../public/projects/retail-data-platform/recovery-sample.mjs";
+import { inspectRecovery } from "../public/projects/retail-data-platform/recovery.mjs";
+
+test("the Retail demo reconciles the recorded replay and rejects a conflicting report", () => {
+  const report = JSON.parse(recoveryReport);
+  assert.deepEqual(inspectRecovery(report), {
+    saved: 2, remaining: 3, accepted: 5008, rejected: 3, replayed: 5011,
+  });
+  report.after_replay.counts.raw_events++;
+  assert.throws(() => inspectRecovery(report), /compteurs/);
+});

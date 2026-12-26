@@ -17,8 +17,8 @@ test('each supported finding links to its pinned rule implementation and focused
   ];
   assert.deepEqual(Object.keys(RULE_LINKS).sort(), rules.sort());
   for (const { source, test: focusedTest } of Object.values(RULE_LINKS)) {
-    assert.match(source, /\/blob\/6ee1e569bbe751748a96e52aa0eee86864f20d69\/src\/engine\.ts#L\d+$/);
-    assert.match(focusedTest, /\/blob\/6ee1e569bbe751748a96e52aa0eee86864f20d69\/tests\/rules\.test\.ts#L\d+$/);
+    assert.match(source, /\/blob\/d98d397a5fbc99eca7c095f142256a0ab464f3df\/src\/engine\.ts#L\d+$/);
+    assert.match(focusedTest, /\/blob\/d98d397a5fbc99eca7c095f142256a0ab464f3df\/tests\/rules\.test\.ts#L\d+$/);
   }
   const ui = await readFile(new URL('../public/projects/api-contract-guard/interactive.js', import.meta.url), 'utf8');
   assert.match(ui, /RULE_LINKS\[finding\.ruleId\]/);
@@ -51,6 +51,25 @@ test('browser comparison matches the original engine on fresh documents', async 
     for (const [name, rule] of Object.entries({ removed:'OPERATION_REMOVED', parameter:'REQUIRED_PARAMETER_ADDED', response:'RESPONSE_REQUIRED_PROPERTY_REMOVED', request:'REQUEST_REQUIRED_PROPERTY_ADDED', enum:'ENUM_VALUE_REMOVED' })) {
       await t.test(name, () => parity(examplePair(name), 2, rule));
     }
+    await t.test('request visibility applies to properties, including nested references', async () => {
+      const pair = examplePair('request');
+      const nested = (text, hidden) => {
+        const doc = JSON.parse(text);
+        const body = doc.paths['/orders'].get.requestBody.content['application/json'];
+        doc.components = { schemas: { Detail: { ...body.schema, readOnly: hidden } } };
+        body.schema = { type: 'object', properties: { detail: { $ref: '#/components/schemas/Detail' } } };
+        return JSON.stringify(doc);
+      };
+      for (const hidden of [true, false]) {
+        await parity({ baseline: nested(pair.baseline, hidden), candidate: nested(pair.candidate, hidden) },
+          hidden ? 0 : 2, hidden ? undefined : 'REQUEST_REQUIRED_PROPERTY_ADDED');
+      }
+    });
+    await t.test('contradictory access flags make a document unsupported', async () => {
+      const pair = examplePair('request');
+      pair.candidate = pair.candidate.replace('"type": "string"', '"type": "string", "readOnly": true, "writeOnly": true');
+      await parity(pair, 3);
+    });
     await t.test('no supported change', () => parity(examplePair('same'), 0));
     await t.test('optional region preserves compatibility under the five rules', () => parity(examplePair('optional'), 0));
     await t.test('quick-start unsupported network reference has no report', async () => {
@@ -94,8 +113,10 @@ test('browser comparison matches the original engine on fresh documents', async 
       const result = await browser.compare(' '.repeat(200001), '{}');
       assert.deepEqual(result, { exitCode: 3, errorCode: 'INPUT_LIMIT' });
     });
-    await t.test('source files are byte-identical to the pinned upstream snapshot', async () => {
+    await t.test('source files match the bundled hashes and declare the local engine change', async () => {
       const manifest = JSON.parse(await readFile(new URL('../contract-demo/upstream.json', import.meta.url), 'utf8'));
+      assert.deepEqual(Object.keys(manifest.adaptations), ['engine.ts']);
+      assert.notEqual(manifest.adaptations['engine.ts'].base_sha256, manifest.files['engine.ts']);
       for (const [name, hash] of Object.entries(manifest.files)) {
         const bytes = await readFile(new URL(`../contract-demo/vendor/${name}`, import.meta.url));
         assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, name);

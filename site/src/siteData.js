@@ -48,8 +48,8 @@ export const PROJECTS = [
     repositorySignals: ["5 CHECKS", "JSON + HTML", "FAILS CLOSED"],
     repositoryEvidenceUrl:
       "https://github.com/LuxuriantTech/api-contract-guard/blob/main/VALIDATION.md",
-    repositorySourceUrl: "https://github.com/LuxuriantTech/api-contract-guard/blob/6ee1e569bbe751748a96e52aa0eee86864f20d69/src/engine.ts",
-    repositoryTestUrl: "https://github.com/LuxuriantTech/api-contract-guard/blob/6ee1e569bbe751748a96e52aa0eee86864f20d69/tests/rules.test.ts",
+    repositorySourceUrl: "https://github.com/LuxuriantTech/api-contract-guard/blob/d98d397a5fbc99eca7c095f142256a0ab464f3df/src/engine.ts",
+    repositoryTestUrl: "https://github.com/LuxuriantTech/api-contract-guard/blob/d98d397a5fbc99eca7c095f142256a0ab464f3df/tests/rules.test.ts",
     localCommand: "npm ci && npm run demo",
   },
   {

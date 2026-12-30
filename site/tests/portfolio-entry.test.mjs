@@ -58,7 +58,7 @@ test("X288 opens the portfolio with measured single-stream results and evidence"
   assert.match(html, /href="#x288"/);
   const study = html.match(/<section id="x288"[\s\S]*?<\/section>/)?.[0];
   assert.ok(study && html.indexOf(study) < html.indexOf('id="work"'));
-  for (const item of ["Ardoise X288", "323.5", "476.4", "47.3%", "384", "RTX 4070 Ti", "12 passages", "Qwen3-0.6B", "results/summary.json", "X288-v1.0-EN.pdf"]) {
+  for (const item of ["Ardoise X288", "81.02", "91.08", "12.41%", "13.13%", "RTX 4070 Ti", "64 prompts", "Qwen3-8B", "results/summary-2.3.json", "X288-v2.3.0-EN.pdf", "48 tokens", "80.61", "3.2375"]) {
     assert.ok(study.includes(item), item);
   }
 });

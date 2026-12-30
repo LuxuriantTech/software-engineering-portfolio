@@ -334,7 +334,7 @@ test("publishes three local, public-safe career documents", async () => {
       ([name, slug]) => [name, "https://github.com/LuxuriantTech/" + slug],
     ));
     assert.deepEqual(cv.projects.map(({ demoUrl }) => demoUrl), [
-      "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
+      "https://github.com/LuxuriantTech/X288/blob/v2.3.0/docs/X288-v2.3.0-EN.pdf",
       "https://ardianmehaj.dev/projects/api-contract-guard/",
       "https://ardianmehaj.dev/projects/retail-data-platform/",
       "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
@@ -343,7 +343,9 @@ test("publishes three local, public-safe career documents", async () => {
     assert.match(cv.availability, /Belgique|Belgium/);
     const [flagship, contract, retail, evidence] = cv.projects;
     assert.match(flagship.meta, /CUDA/);
-    for (const proof of [/Qwen3-0\.6B/, /RTX 4070 Ti/, /47[.,]3 ?%/, /384/, /12/]) {
+    assert.match(flagship.meta, /v2\.3\.0/);
+    assert.doesNotMatch(JSON.stringify(flagship), /47[.,]3 ?%|FP32|v1\.0/);
+    for (const proof of [/Qwen3-8B/, /RTX 4070 Ti/, /81[.,]02/, /91[.,]08/, /13[.,]13 ?%/, /64/]) {
       assert.match(flagship.detail, proof);
     }
     assert.doesNotMatch(JSON.stringify(cv.projects.slice(1)), /Qwen|RTX/);

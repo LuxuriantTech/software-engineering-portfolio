@@ -228,32 +228,34 @@ function Flagship() {
     <section id="x288" className="x288" aria-labelledby="x288-title">
       <div className="page-grid">
         <div className="x288-copy">
-          <p className="x288-kicker">Featured project / CUDA + Python</p>
-          <h2 id="x288-title">{project.name}</h2>
-          <p>When a phrase repeats, my decoder looks up what came next. It checks several guesses in one pass and falls back to the model’s own prediction at the first mismatch.</p>
-          <p>On 12 passages, all 384 tokens matched an independent FP32 CPU run. The gain depends on repetition and excludes prompt processing.</p>
+          <p className="x288-kicker">GPU inference · CUDA and Python</p>
+          <h2 id="x288-title">{project.name} <span>v2.3.0</span></h2>
+          <p>I built a local API for four Qwen3 models, from 0.6B to 8B. The decoder uses patterns from earlier responses to suggest several tokens, then checks them together on the GPU.</p>
+          <p>For Qwen3-8B, I compared the new decoder with the v2.2 controller adapted to the same 4-bit transformer weights. All 192 runs of the new decoder matched the tokens generated one at a time at the same precision.</p>
           <div className="x288-links">
             <a href={project.url}>Source code</a>
             <a href={project.demoUrl}>Report (PDF)</a>
-            <a href="https://github.com/LuxuriantTech/X288/blob/v1.0.0/results/summary.json">Raw data</a>
+            <a href="https://github.com/LuxuriantTech/X288/blob/v2.3.0/results/summary-2.3.json">Measurements</a>
           </div>
         </div>
         <figure className="x288-chart">
-          <figcaption><strong>+47.3%</strong> 12-bit decoding throughput</figcaption>
-          <p>Qwen3-0.6B · 1 RTX 4070 Ti · Single stream</p>
-          {[
-            ["12-bit baseline", 323.5],
-            ["12-bit with verification", 476.4],
-            ["4-bit baseline", 550.7],
-          ].map(([label, rate]) => (
-            <div className="x288-row" key={label}>
-              <span>{label}</span><b>{rate} tokens/s</b>
-              <svg width="100%" height="9" aria-hidden="true">
-                <rect width={(rate / 550.7) * 100 + "%"} height="9" fill="currentColor" />
-              </svg>
-            </div>
-          ))}
-          <p>The 4-bit baseline ran faster but matched 0 of 12 complete sequences.</p>
+          <figcaption>Qwen3-8B · RTX 4070 Ti</figcaption>
+          <p>64 prompts · 3 runs each · 48 tokens maximum</p>
+          <table aria-label="Qwen3-8B performance on one RTX 4070 Ti">
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">v2.3.0</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Decode (tokens/s)</th><td>81.02</td><td>91.08</td><td>+12.41%</td></tr>
+              <tr><th scope="row">GPU energy (J/token)</th><td>3.7268</td><td>3.2375</td><td>−13.13%</td></tr>
+            </tbody>
+          </table>
+          <p>Decode speed excludes the first token. GPU energy includes prompt processing. Only 4 of 64 replies reached a stop marker within the limit.</p>
+          <details>
+            <summary>What changed with longer replies?</summary>
+            <p>With a 256-token limit on 12 of the same prompts, 11 replies reached a stop marker. Decoding averaged 80.61 tokens/s (+7.55%) and GPU energy per token fell 10.63%.</p>
+            <a href="https://github.com/LuxuriantTech/X288/blob/v2.3.0/results/long23-8B.json">Follow-up data</a>
+          </details>
         </figure>
       </div>
     </section>
@@ -269,7 +271,7 @@ function Intro({ onOpenDocument }) {
         <div className="intro-title">
           <p>Junior software developer · Python &amp; TypeScript</p>
           <h1 id="intro-title">Ardian Mehaj<br /><span>Backend, AI &amp; data</span></h1>
-          <p className="intro-description">Can I make a language model run faster on my GPU and still get exactly the same tokens? I built Ardoise X288 to find out.</p>
+          <p className="intro-description">I build APIs and data tools in Python and TypeScript. My current project, Ardoise X288, measures how decoding choices affect speed and GPU energy use.</p>
           <div className="intro-actions">
             <a className="primary-action" href="#x288">Explore X288 <ArrowRightIcon size={18} aria-hidden="true" /></a>
             <button className="secondary-action" type="button" onClick={(event) => onOpenDocument("cv", event.currentTarget)}>

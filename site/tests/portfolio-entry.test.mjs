@@ -53,3 +53,12 @@ test("E4 opens with the unchanged fact score and a link to the five lost attempt
   assert.match(study, /5 of 10/);
   assert.match(study, /\?group=withheld/);
 });
+
+test("X288 opens the portfolio with measured single-stream results and evidence", () => {
+  assert.match(html, /href="#x288"/);
+  const study = html.match(/<section id="x288"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(study && html.indexOf(study) < html.indexOf('id="work"'));
+  for (const item of ["Ardoise X288", "323.5", "476.4", "47.3%", "384", "RTX 4070 Ti", "12 passages", "Qwen3-0.6B", "results/summary.json", "X288-v1.0-EN.pdf"]) {
+    assert.ok(study.includes(item), item);
+  }
+});

@@ -6,11 +6,11 @@ import { CV_CONTENT, CV_FR_CONTENT } from "../src/documentData.js";
 
 const dir = new URL("../public/projects/", import.meta.url);
 const retired = /skill[- ]studio|gargantua|glxbot|strategy[- ]lab|mytradingbot|spacex/i;
-test("eight live project destinations, with the CV selection first in both languages", async () => {
+test("eight live demos with the same three featured demos following X288 on both CVs", async () => {
   const sorted = [...PROJECTS].sort((a,b) => a.number.localeCompare(b.number));
   assert.deepEqual(sorted.map(p => p.number), ["01","02","03","04","05","06","07","08"]);
   for (const cv of [CV_CONTENT,CV_FR_CONTENT]) {
-    assert.deepEqual(sorted.filter(p=>p.featured).map(p=>p.name),cv.projects.map(p=>p.name));
+    assert.deepEqual(sorted.filter(p=>p.featured).map(p=>p.name),cv.projects.slice(1).map(p=>p.name));
   }
   assert.doesNotMatch(JSON.stringify(sorted), retired);
   const index = await readFile(new URL("index.html",dir),"utf8");

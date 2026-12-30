@@ -222,6 +222,44 @@ function HeroMotion() {
   );
 }
 
+function Flagship() {
+  const project = CV_CONTENT.projects[0];
+  return (
+    <section id="x288" className="x288" aria-labelledby="x288-title">
+      <div className="page-grid">
+        <div className="x288-copy">
+          <p className="x288-kicker">Featured project / CUDA + Python</p>
+          <h2 id="x288-title">{project.name}</h2>
+          <p>When a phrase repeats, my decoder looks up what came next. It checks several guesses in one pass and falls back to the model’s own prediction at the first mismatch.</p>
+          <p>On 12 passages, all 384 tokens matched an independent FP32 CPU run. The gain depends on repetition and excludes prompt processing.</p>
+          <div className="x288-links">
+            <a href={project.url}>Source code</a>
+            <a href={project.demoUrl}>Report (PDF)</a>
+            <a href="https://github.com/LuxuriantTech/X288/blob/v1.0.0/results/summary.json">Raw data</a>
+          </div>
+        </div>
+        <figure className="x288-chart">
+          <figcaption><strong>+47.3%</strong> 12-bit decoding throughput</figcaption>
+          <p>Qwen3-0.6B · 1 RTX 4070 Ti · Single stream</p>
+          {[
+            ["12-bit baseline", 323.5],
+            ["12-bit with verification", 476.4],
+            ["4-bit baseline", 550.7],
+          ].map(([label, rate]) => (
+            <div className="x288-row" key={label}>
+              <span>{label}</span><b>{rate} tokens/s</b>
+              <svg width="100%" height="9" aria-hidden="true">
+                <rect width={(rate / 550.7) * 100 + "%"} height="9" fill="currentColor" />
+              </svg>
+            </div>
+          ))}
+          <p>The 4-bit baseline ran faster but matched 0 of 12 complete sequences.</p>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 function Intro({ onOpenDocument }) {
   return (
     <section className="intro" aria-labelledby="intro-title">
@@ -231,9 +269,9 @@ function Intro({ onOpenDocument }) {
         <div className="intro-title">
           <p>Junior software developer · Python &amp; TypeScript</p>
           <h1 id="intro-title">Ardian Mehaj<br /><span>Backend, AI &amp; data</span></h1>
-          <p className="intro-description">I build tools to catch breaking API changes, check AI answers against their sources and find errors in retail data.</p>
+          <p className="intro-description">Can I make a language model run faster on my GPU and still get exactly the same tokens? I built Ardoise X288 to find out.</p>
           <div className="intro-actions">
-            <a className="primary-action" href="#work">Explore projects <ArrowRightIcon size={18} aria-hidden="true" /></a>
+            <a className="primary-action" href="#x288">Explore X288 <ArrowRightIcon size={18} aria-hidden="true" /></a>
             <button className="secondary-action" type="button" onClick={(event) => onOpenDocument("cv", event.currentTarget)}>
               <FileIcon size={18} aria-hidden="true" /> View my CV
             </button>
@@ -1174,6 +1212,7 @@ function PortfolioExperience() {
         <SiteHeader />
         <main id="main-content" tabIndex="-1">
           <Intro onOpenDocument={openDocument} />
+          <Flagship />
           <Work />
           <Research />
           <Method />

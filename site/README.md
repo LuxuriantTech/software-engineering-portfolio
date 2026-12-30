@@ -6,7 +6,7 @@ The home page opens with a short, skippable motion sequence on every full page l
 
 ## Reading order
 
-The English and French CVs feature API Contract Guard, Retail Data Platform and EvidenceDesk. The project index links to eight demos. Retail and Procurement read files in the browser. EvidenceDesk displays recorded results, including the failed E4 evaluation.
+The homepage and both CVs lead with Ardoise X288. Its chart uses the v1.0.0 single-stream decoding measurements on 12 new passages. The three CV demos are API Contract Guard, Retail Data Platform and EvidenceDesk. The project index links to eight demos. Retail and Procurement read files in the browser. EvidenceDesk displays recorded results, including the failed E4 evaluation.
 
 The PostgreSQL comparison uses three fictional invoices. The separate six-invoice CLI rehearsal and older browser report have their own results and limits. Synthévia checks saved workspace responses with the same validator as the offline React sample. Keep the two copies of validate.mjs in sync when changing the contract.
 

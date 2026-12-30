@@ -4,7 +4,13 @@ I study computer science online at OPIT and live in Brussels, Belgium. I use Pyt
 
 [Portfolio](https://ardianmehaj.dev/) · [English CV](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_EN.pdf) · [CV français](https://ardianmehaj.dev/documents/Ardian_Mehaj_Public_CV_FR.pdf)
 
-## Three projects from my CV
+## Featured project · [Ardoise X288](https://ardianmehaj.dev/#x288)
+
+I built a CUDA decoder that checks several guesses in one pass. On one RTX 4070 Ti, Qwen3-0.6B went from 323.5 to 476.4 tokens/s with 12-bit weights. All 384 tokens across 12 passages matched the FP32 CPU reference. This measures decoding only. The gain depends on repetition.
+
+[Source](https://github.com/LuxuriantTech/X288) · [Technical report](https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf) · [Measurements](https://github.com/LuxuriantTech/X288/blob/v1.0.0/results/summary.json)
+
+## Three demos from my CV
 
 - [API Contract Guard](https://ardianmehaj.dev/projects/api-contract-guard/) compares OpenAPI contracts. Try removing an endpoint, then compare a required parameter with an optional one.
 - [Retail Data Platform](https://ardianmehaj.dev/projects/retail-data-platform/) checks a sales file in the browser. The [pipeline tests](https://github.com/LuxuriantTech/retail-data-platform) cover a separate import into PostgreSQL and recovery after an interruption.

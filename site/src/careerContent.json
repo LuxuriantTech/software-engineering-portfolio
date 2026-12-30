@@ -1,9 +1,17 @@
 {
   "cv": {
-    "role": "Junior software developer | Backend and data",
+    "role": "Junior software developer | Backend, AI and data",
     "location": "Brussels, Belgium",
     "profile": "I study computer science at OPIT and am looking for my first Python or TypeScript role. I define test cases, then review and test the code I write with AI coding assistants.",
     "projects": [
+      {
+        "name": "Ardoise X288",
+        "url": "https://github.com/LuxuriantTech/X288",
+        "meta": "CUDA, Python | Language model inference",
+        "detail": "I sped up 12-bit decoding of Qwen3-0.6B on one RTX 4070 Ti by checking several predictions at once. Throughput rose 47.3% from 323.5 to 476.4 tokens/s. All 384 tokens across 12 passages matched the FP32 CPU reference.",
+        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
+        "demoLabel": "Report"
+      },
       {
         "name": "API Contract Guard",
         "url": "https://github.com/LuxuriantTech/api-contract-guard",
@@ -55,7 +63,7 @@
       }
     ],
     "languages": "French (primary language), Albanian (native), English (EF SET 77/100, C2 overall).",
-    "tools": "Python, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
+    "tools": "Python, CUDA, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
     "availability": "Available for remote work from Belgium."
   },
   "letter": {
@@ -70,10 +78,18 @@
     "closing": "Thank you for your time,"
   },
   "cv_fr": {
-    "role": "Développeur junior | Backend et données",
+    "role": "Développeur junior | Backend, IA et données",
     "location": "Bruxelles, Belgique",
     "profile": "Étudiant en informatique à l’OPIT, je cherche un premier poste en Python ou TypeScript. Je définis les cas de test, puis je relis et teste le code écrit avec des assistants IA.",
     "projects": [
+      {
+        "name": "Ardoise X288",
+        "url": "https://github.com/LuxuriantTech/X288",
+        "meta": "CUDA, Python | Inférence de modèles de langage",
+        "detail": "Sur une RTX 4070 Ti, j’ai accéléré le décodage 12 bits de Qwen3-0.6B de 47,3 % (de 323,5 à 476,4 tokens/s) en vérifiant plusieurs prédictions à la fois. Sur 12 passages, les 384 tokens générés correspondent à la référence CPU FP32.",
+        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
+        "demoLabel": "Rapport (EN)"
+      },
       {
         "name": "API Contract Guard",
         "url": "https://github.com/LuxuriantTech/api-contract-guard",
@@ -125,7 +141,7 @@
       }
     ],
     "languages": "Français (langue principale), albanais (langue maternelle), anglais (EF SET 77/100, C2 global).",
-    "tools": "Python, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
+    "tools": "Python, CUDA, SQL, TypeScript, FastAPI, PostgreSQL, dbt, Git, Docker, pytest, GitHub Actions.",
     "availability": "Disponible en télétravail depuis la Belgique."
   },
   "certificates": [

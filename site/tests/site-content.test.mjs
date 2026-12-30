@@ -324,6 +324,7 @@ test("publishes three local, public-safe career documents", async () => {
   assert.match(CV_CONTENT.profile, /AI coding assistants/i);
   assert.match(CV_FR_CONTENT.profile, /assistants IA/i);
   const projects = [
+    ["Ardoise X288", "X288"],
     ["API Contract Guard", "api-contract-guard"],
     ["Retail Data Platform", "retail-data-platform"],
     ["EvidenceDesk", "evidencedesk"],
@@ -333,13 +334,19 @@ test("publishes three local, public-safe career documents", async () => {
       ([name, slug]) => [name, "https://github.com/LuxuriantTech/" + slug],
     ));
     assert.deepEqual(cv.projects.map(({ demoUrl }) => demoUrl), [
+      "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
       "https://ardianmehaj.dev/projects/api-contract-guard/",
       "https://ardianmehaj.dev/projects/retail-data-platform/",
       "https://ardianmehaj.dev/projects/evidencedesk/#follow-up-evaluation",
     ]);
     assert.ok(cv.projects.every(({ demoLabel }) => demoLabel.trim().length > 0));
     assert.match(cv.availability, /Belgique|Belgium/);
-    const [contract, retail, evidence] = cv.projects;
+    const [flagship, contract, retail, evidence] = cv.projects;
+    assert.match(flagship.meta, /CUDA/);
+    for (const proof of [/Qwen3-0\.6B/, /RTX 4070 Ti/, /47[.,]3 ?%/, /384/, /12/]) {
+      assert.match(flagship.detail, proof);
+    }
+    assert.doesNotMatch(JSON.stringify(cv.projects.slice(1)), /Qwen|RTX/);
     assert.match(contract.detail, /GET \/orders/);
     assert.match(contract.detail, /JSON/);
     assert.match(retail.detail, /synthetic|synthétiques/);
@@ -348,7 +355,7 @@ test("publishes three local, public-safe career documents", async () => {
     assert.match(evidence.detail, /20 ?%.*40 ?%/);
     assert.match(evidence.detail, /2 (?:of|sur|out of) 18/);
     assert.match(evidence.detail, /correct answer with a matching citation|réponses justes et bien sourcées/);
-    assert.doesNotMatch(JSON.stringify(cv), /Synthévia|Qwen|RTX|\b10[23] (automated )?tests/i);
+    assert.doesNotMatch(JSON.stringify(cv), /Synthévia|\b10[23] (automated )?tests/i);
     assert.equal(cv.experience[0].name, "Mehaj & Taing");
   }
   assert.match(JSON.stringify(CV_CONTENT.education[0]), /OPIT/);
@@ -415,7 +422,7 @@ test("uses restrained CSS 3D and transform-only document motion", async () => {
 
 test("keeps project access immediate and retains native document controls", async () => {
   const app = await readFile(new URL("../src/App.jsx", import.meta.url), "utf8");
-  assert.match(app, /<Intro onOpenDocument={openDocument} \/>\s*<Work \/>/);
+  assert.match(app, /<Intro onOpenDocument={openDocument} \/>\s*<Flagship \/>\s*<Work \/>/);
   assert.doesNotMatch(app, /SessionIntro|ProjectTransition|WorkPortal|onClickCapture/);
   assert.doesNotMatch(app, /href=\{`\?repository=/);
   assert.match(app, /href=\{project.url\}/);

@@ -120,15 +120,15 @@ def styles():
         ),
         "section": ParagraphStyle(
             "Section", fontName=CV_BOLD, fontSize=10.4, leading=13,
-            textColor=ACCENT, spaceBefore=13, spaceAfter=5,
+            textColor=ACCENT, spaceBefore=9, spaceAfter=4,
             textTransform="uppercase", keepWithNext=True,
         ),
         "body": ParagraphStyle(
-            "Body", fontName=CV_FONT, fontSize=10.3, leading=14.1, textColor=INK,
+            "Body", fontName=CV_FONT, fontSize=10.2, leading=13.2, textColor=INK,
         ),
         "item_title": ParagraphStyle(
             "ItemTitle", fontName=CV_BOLD, fontSize=11, leading=14,
-            textColor=INK, spaceBefore=8, spaceAfter=2,
+            textColor=INK, spaceBefore=6, spaceAfter=2,
         ),
         "item_meta": ParagraphStyle(
             "ItemMeta", fontName=CV_FONT, fontSize=9.6, leading=13,

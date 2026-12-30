@@ -7,9 +7,9 @@
       {
         "name": "Ardoise X288",
         "url": "https://github.com/LuxuriantTech/X288",
-        "meta": "CUDA, Python | Language model inference",
-        "detail": "I sped up 12-bit decoding of Qwen3-0.6B on one RTX 4070 Ti by checking several predictions at once. Throughput rose 47.3% from 323.5 to 476.4 tokens/s. All 384 tokens across 12 passages matched the FP32 CPU reference.",
-        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
+        "meta": "v2.3.0 · CUDA, Python",
+        "detail": "I optimized Qwen3-8B decoding on one RTX 4070 Ti. Across 64 prompts run three times with a 48-token limit, throughput rose from 81.02 to 91.08 tokens/s and GPU energy per token fell 13.13% compared with the adapted v2.2 controller.",
+        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v2.3.0/docs/X288-v2.3.0-EN.pdf",
         "demoLabel": "Report"
       },
       {
@@ -85,9 +85,9 @@
       {
         "name": "Ardoise X288",
         "url": "https://github.com/LuxuriantTech/X288",
-        "meta": "CUDA, Python | Inférence de modèles de langage",
-        "detail": "Sur une RTX 4070 Ti, j’ai accéléré le décodage 12 bits de Qwen3-0.6B de 47,3 % (de 323,5 à 476,4 tokens/s) en vérifiant plusieurs prédictions à la fois. Sur 12 passages, les 384 tokens générés correspondent à la référence CPU FP32.",
-        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf",
+        "meta": "v2.3.0 · CUDA, Python",
+        "detail": "J’ai optimisé le décodage de Qwen3-8B sur une RTX 4070 Ti. Face au contrôleur v2.2 adapté, le débit est passé de 81,02 à 91,08 tokens/s et le GPU a consommé 13,13 % d’énergie en moins par token. J’ai testé 64 requêtes, chacune trois fois, avec une limite de 48 tokens.",
+        "demoUrl": "https://github.com/LuxuriantTech/X288/blob/v2.3.0/docs/X288-v2.3.0-EN.pdf",
         "demoLabel": "Rapport (EN)"
       },
       {

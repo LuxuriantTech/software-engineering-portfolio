@@ -6,9 +6,9 @@ I study computer science online at OPIT and live in Brussels, Belgium. I use Pyt
 
 ## Featured project · [Ardoise X288](https://ardianmehaj.dev/#x288)
 
-I built a CUDA decoder that checks several guesses in one pass. On one RTX 4070 Ti, Qwen3-0.6B went from 323.5 to 476.4 tokens/s with 12-bit weights. All 384 tokens across 12 passages matched the FP32 CPU reference. This measures decoding only. The gain depends on repetition.
+Ardoise X288 v2.3.0 serves four Qwen3 models locally. I compared the new decoder with the v2.2 controller adapted to the same Qwen3-8B weights on one RTX 4070 Ti. Across 64 prompts run three times, decode speed rose from 81.02 to 91.08 tokens/s (+12.41%) and GPU energy per output token fell from 3.7268 to 3.2375 J (−13.13%). Only 4 of 64 replies reached an end marker within 48 tokens. The [longer follow-up](https://github.com/LuxuriantTech/X288/blob/v2.3.0/results/long23-8B.json) used a subset of 12 prompts.
 
-[Source](https://github.com/LuxuriantTech/X288) · [Technical report](https://github.com/LuxuriantTech/X288/blob/v1.0.0/docs/X288-v1.0-EN.pdf) · [Measurements](https://github.com/LuxuriantTech/X288/blob/v1.0.0/results/summary.json)
+[Source](https://github.com/LuxuriantTech/X288) · [Technical report](https://github.com/LuxuriantTech/X288/blob/v2.3.0/docs/X288-v2.3.0-EN.pdf) · [Measurements](https://github.com/LuxuriantTech/X288/blob/v2.3.0/results/summary-2.3.json)
 
 ## Three demos from my CV
 

@@ -358,7 +358,7 @@ test("publishes three local, public-safe career documents", async () => {
     assert.match(evidence.detail, /2 (?:of|sur|out of) 18/);
     assert.match(evidence.detail, /correct answer with a matching citation|réponses justes et bien sourcées/);
     assert.doesNotMatch(JSON.stringify(cv), /Synthévia|\b10[23] (automated )?tests/i);
-    assert.equal(cv.experience[0].name, "Mehaj & Taing");
+    assert.deepEqual(cv.experience.map((entry) => entry.name), [cv === CV_CONTENT ? "Volunteer tutor" : "Tutorat bénévole"]);
   }
   assert.match(JSON.stringify(CV_CONTENT.education[0]), /OPIT/);
   assert.match(CV_CONTENT.education[0].meta, /September 2026–June 2029 \(expected\)/);

@@ -39,12 +39,6 @@
     ],
     "experience": [
       {
-        "name": "Mehaj & Taing",
-        "url": "https://mehajandtaing.me/",
-        "meta": "Co-founder | Small business consulting",
-        "detail": "I identify tasks to automate and checks to keep. In our fictional case study, I check whether the delivery date on a quote also appears on the work order."
-      },
-      {
         "name": "Volunteer tutor",
         "meta": "2020–present",
         "detail": "I tutor students in mathematics and science, working at each student’s pace."
@@ -116,12 +110,6 @@
       }
     ],
     "experience": [
-      {
-        "name": "Mehaj & Taing",
-        "url": "https://mehajandtaing.me/",
-        "meta": "Cofondateur | Conseil aux petites entreprises",
-        "detail": "Je repère les étapes à automatiser et les contrôles à garder. Dans notre étude de cas fictive, je vérifie si la date de livraison du devis figure aussi sur le bon de travail."
-      },
       {
         "name": "Tutorat bénévole",
         "meta": "2020–aujourd’hui",

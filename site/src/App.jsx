@@ -1136,7 +1136,7 @@ function About() {
             My online BSc (Hons) Computer Science at OPIT began in September 2026. My first-year courses cover programming, computer architecture and networks.
           </p>
           <p>
-            I co-founded <a href="https://mehajandtaing.me/" target="_blank" rel="noopener noreferrer">Mehaj &amp; Taing</a> to help small businesses automate everyday tasks. My own projects focus on how people can check an AI answer or trace a decision back to its data.
+            I built EvidenceDesk to check whether a document assistant could back up its answers. For API Contract Guard, I wanted developers to see exactly which change would break a client request.
           </p>
           <p>
             I live in Brussels and speak French, Albanian and English. My English score is EF SET C2 overall (77/100, 18 September 2026).
